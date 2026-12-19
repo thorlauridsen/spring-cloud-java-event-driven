@@ -5,7 +5,8 @@ package com.github.thorlauridsen.model;
 /// @param product description of product.
 /// @param amount  amount to be paid.
 public record OrderCreate(
-        String product,
-        double amount
+	String product,
+	double amount
 ) {
+
 }

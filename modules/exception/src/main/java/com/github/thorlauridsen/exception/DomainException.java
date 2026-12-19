@@ -10,6 +10,6 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public abstract class DomainException extends Exception {
 
-    private final String message;
-    private final HttpStatus httpStatus;
+	private final String message;
+	private final HttpStatus httpStatus;
 }

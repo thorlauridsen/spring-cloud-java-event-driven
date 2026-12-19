@@ -11,9 +11,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PaymentJpaRepo extends JpaRepository<PaymentEntity, UUID> {
 
-    /// Find a payment by order id.
-    ///
-    /// @param orderId UUID of the order.
-    /// @return [Optional] of [PaymentEntity].
-    Optional<PaymentEntity> findByOrderId(UUID orderId);
+	/// Find a payment by order id.
+	///
+	/// @param orderId UUID of the order.
+	/// @return [Optional] of [PaymentEntity].
+	Optional<PaymentEntity> findByOrderId(UUID orderId);
 }

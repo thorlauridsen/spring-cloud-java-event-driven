@@ -9,15 +9,15 @@ import java.util.UUID;
 /// This interface makes it easier to swap out the implementation of the repository if needed.
 public interface IProcessedEventRepo {
 
-    /// Check if an event exists by id.
-    ///
-    /// @param eventId UUID of the event.
-    /// @return boolean true if the event exists, false otherwise.
-    boolean existsById(UUID eventId);
+	/// Check if an event exists by id.
+	///
+	/// @param eventId UUID of the event.
+	/// @return boolean true if the event exists, false otherwise.
+	boolean existsById(UUID eventId);
 
-    /// Save a processed event to the database.
-    ///
-    /// @param processedEvent [ProcessedEvent] to save.
-    /// @return [ProcessedEvent] model class.
-    ProcessedEvent save(ProcessedEvent processedEvent);
+	/// Save a processed event to the database.
+	///
+	/// @param processedEvent [ProcessedEvent] to save.
+	/// @return [ProcessedEvent] model class.
+	ProcessedEvent save(ProcessedEvent processedEvent);
 }

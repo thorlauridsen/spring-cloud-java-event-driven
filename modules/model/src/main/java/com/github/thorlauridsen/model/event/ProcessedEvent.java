@@ -8,7 +8,8 @@ import java.util.UUID;
 /// @param eventId     UUID of the processed event.
 /// @param processedAt time the event was processed.
 public record ProcessedEvent(
-        UUID eventId,
-        OffsetDateTime processedAt
+	UUID eventId,
+	OffsetDateTime processedAt
 ) {
+
 }

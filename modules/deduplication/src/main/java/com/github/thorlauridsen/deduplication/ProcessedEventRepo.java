@@ -20,25 +20,25 @@ import org.springframework.stereotype.Repository;
 @RequiredArgsConstructor
 public class ProcessedEventRepo implements IProcessedEventRepo {
 
-    private final ProcessedEventJpaRepo jpaRepo;
+	private final ProcessedEventJpaRepo jpaRepo;
 
-    /// Check if an event exists by id.
-    ///
-    /// @param eventId UUID of the event.
-    /// @return boolean true if the event exists, false otherwise.
-    @Override
-    public boolean existsById(UUID eventId) {
-        return jpaRepo.existsById(eventId);
-    }
+	/// Check if an event exists by id.
+	///
+	/// @param eventId UUID of the event.
+	/// @return boolean true if the event exists, false otherwise.
+	@Override
+	public boolean existsById(UUID eventId) {
+		return jpaRepo.existsById(eventId);
+	}
 
-    /// Save a processed event to the database.
-    ///
-    /// @param event [ProcessedEvent] to save.
-    /// @return [ProcessedEvent] model class.
-    @Override
-    public ProcessedEvent save(ProcessedEvent event) {
-        val entity = ProcessedEventEntity.fromModel(event);
-        val saved = jpaRepo.save(entity);
-        return saved.toModel();
-    }
+	/// Save a processed event to the database.
+	///
+	/// @param event [ProcessedEvent] to save.
+	/// @return [ProcessedEvent] model class.
+	@Override
+	public ProcessedEvent save(ProcessedEvent event) {
+		val entity = ProcessedEventEntity.fromModel(event);
+		val saved = jpaRepo.save(entity);
+		return saved.toModel();
+	}
 }

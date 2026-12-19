@@ -28,81 +28,81 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class OutboxEventEntity {
 
-    /// Unique identifier for the event.
-    @Id
-    @Column(nullable = false)
-    private UUID eventId;
+	/// Unique identifier for the event.
+	@Id
+	@Column(nullable = false)
+	private UUID eventId;
 
-    /// Event type such as ORDER_CREATED or PAYMENT_COMPLETED.
-    @Column(nullable = false)
-    private EventType eventType;
+	/// Event type such as ORDER_CREATED or PAYMENT_COMPLETED.
+	@Column(nullable = false)
+	private EventType eventType;
 
-    /// Event payload as JSON string.
-    @Lob
-    @Column(nullable = false)
-    private String payload;
+	/// Event payload as JSON string.
+	@Lob
+	@Column(nullable = false)
+	private String payload;
 
-    @Column(nullable = false)
-    private OffsetDateTime createdAt = OffsetDateTime.now();
+	@Column(nullable = false)
+	private OffsetDateTime createdAt = OffsetDateTime.now();
 
-    /// Flag to mark if event has been processed.
-    @Column(nullable = false)
-    private Boolean processed = false;
+	/// Flag to mark if event has been processed.
+	@Column(nullable = false)
+	private Boolean processed = false;
 
-    /// Constructor for OutboxEntity.
-    public OutboxEventEntity(
-            UUID eventId,
-            EventType eventType,
-            String payload,
-            OffsetDateTime createdAt,
-            boolean processed
-    ) {
-        this.eventId = eventId;
-        this.eventType = eventType;
-        this.payload = payload;
-        this.createdAt = createdAt;
-        this.processed = processed;
-    }
+	/// Constructor for OutboxEntity.
+	public OutboxEventEntity(
+		UUID eventId,
+		EventType eventType,
+		String payload,
+		OffsetDateTime createdAt,
+		boolean processed
+	) {
+		this.eventId = eventId;
+		this.eventType = eventType;
+		this.payload = payload;
+		this.createdAt = createdAt;
+		this.processed = processed;
+	}
 
-    /// Static method to set processed to true.
-    /// This method is provided to increase immutability.
-    ///
-    /// @param outbox [OutboxEventEntity]
-    /// @return [OutboxEventEntity] with processed as true.
-    public static OutboxEventEntity markProcessed(OutboxEventEntity outbox) {
-        return new OutboxEventEntity(
-                outbox.getEventId(),
-                outbox.getEventType(),
-                outbox.getPayload(),
-                outbox.getCreatedAt(),
-                true
-        );
-    }
+	/// Static method to set processed to true.
+	/// This method is provided to increase immutability.
+	///
+	/// @param outbox [OutboxEventEntity]
+	/// @return [OutboxEventEntity] with processed as true.
+	public static OutboxEventEntity markProcessed(OutboxEventEntity outbox) {
+		return new OutboxEventEntity(
+			outbox.getEventId(),
+			outbox.getEventType(),
+			outbox.getPayload(),
+			outbox.getCreatedAt(),
+			true
+		);
+	}
 
-    /// Convert the entity to a model.
-    ///
-    /// @return [OutboxEvent] model.
-    public OutboxEvent toModel() {
-        return new OutboxEvent(
-                eventId,
-                eventType,
-                payload,
-                createdAt,
-                processed
-        );
-    }
+	/// Convert the entity to a model.
+	///
+	/// @return [OutboxEvent] model.
+	public OutboxEvent toModel() {
+		return new OutboxEvent(
+			eventId,
+			eventType,
+			payload,
+			createdAt,
+			processed
+		);
+	}
 
-    /// Convert a model to an entity.
-    ///
-    /// @param outboxEvent [OutboxEvent] model.
-    /// @return [OutboxEventEntity] entity.
-    public static OutboxEventEntity fromModel(OutboxEvent outboxEvent) {
-        return new OutboxEventEntity(
-                outboxEvent.eventId(),
-                outboxEvent.eventType(),
-                outboxEvent.payload(),
-                outboxEvent.createdAt(),
-                outboxEvent.processed()
-        );
-    }
+	/// Convert a model to an entity.
+	///
+	/// @param outboxEvent [OutboxEvent] model.
+	/// @return [OutboxEventEntity] entity.
+	public static OutboxEventEntity fromModel(OutboxEvent outboxEvent) {
+		return new OutboxEventEntity(
+			outboxEvent.eventId(),
+			outboxEvent.eventType(),
+			outboxEvent.payload(),
+			outboxEvent.createdAt(),
+			outboxEvent.processed()
+		);
+	}
 }

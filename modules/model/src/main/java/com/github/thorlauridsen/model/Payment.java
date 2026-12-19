@@ -12,10 +12,11 @@ import java.util.UUID;
 /// @param status  current payment status.
 /// @param amount  amount to be paid (or that has been paid if complete)
 public record Payment(
-        UUID id,
-        UUID orderId,
-        OffsetDateTime time,
-        PaymentStatus status,
-        double amount
+	UUID id,
+	UUID orderId,
+	OffsetDateTime time,
+	PaymentStatus status,
+	double amount
 ) {
+
 }

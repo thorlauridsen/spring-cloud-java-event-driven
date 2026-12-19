@@ -12,17 +12,17 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class BaseControllerTest {
 
-    @Autowired
-    private RestTestClient restTestClient;
+	@Autowired
+	private RestTestClient restTestClient;
 
-    /// Test an HTTP GET request.
-    ///
-    /// @param getUrl the URL to send an HTTP GET request to.
-    /// @return [RestTestClient.ResponseSpec] response.
-    public RestTestClient.ResponseSpec get(String getUrl) {
-        return restTestClient.get()
-                .uri(getUrl)
-                .header(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
-                .exchange();
-    }
+	/// Test an HTTP GET request.
+	///
+	/// @param getUrl the URL to send an HTTP GET request to.
+	/// @return [RestTestClient.ResponseSpec] response.
+	public RestTestClient.ResponseSpec get(String getUrl) {
+		return restTestClient.get()
+			.uri(getUrl)
+			.header(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
+			.exchange();
+	}
 }

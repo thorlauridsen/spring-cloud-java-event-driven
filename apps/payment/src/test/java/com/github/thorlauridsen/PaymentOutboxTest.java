@@ -9,6 +9,8 @@ import com.github.thorlauridsen.outbox.OutboxEventJpaRepo;
 import com.github.thorlauridsen.producer.PaymentOutboxPoller;
 import com.github.thorlauridsen.service.PaymentOutboxService;
 import io.awspring.cloud.sns.core.SnsTemplate;
+import java.time.OffsetDateTime;
+import java.util.UUID;
 import lombok.val;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,9 +20,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tools.jackson.databind.json.JsonMapper;
 
-import java.time.OffsetDateTime;
-import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -28,120 +27,120 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @ActiveProfiles("test")
 class PaymentOutboxTest {
 
-    @Autowired
-    private JsonMapper jsonMapper;
+	@Autowired
+	private JsonMapper jsonMapper;
 
-    @Autowired
-    private PaymentOutboxPoller paymentOutboxPoller;
+	@Autowired
+	private PaymentOutboxPoller paymentOutboxPoller;
 
-    @Autowired
-    private PaymentOutboxService paymentOutboxService;
+	@Autowired
+	private PaymentOutboxService paymentOutboxService;
 
-    @Autowired
-    private OutboxEventJpaRepo outboxEventRepo;
+	@Autowired
+	private OutboxEventJpaRepo outboxEventRepo;
 
-    /// Mocked SnsTemplate for testing.
-    /// Spring Cloud AWS SQS and SNS is disabled in the test profile.
-    /// So we need to mock this to ensure the producers still get a bean.
-    @MockitoBean
-    private SnsTemplate snsTemplate;
+	/// Mocked SnsTemplate for testing.
+	/// Spring Cloud AWS SQS and SNS is disabled in the test profile.
+	/// So we need to mock this to ensure the producers still get a bean.
+	@MockitoBean
+	private SnsTemplate snsTemplate;
 
-    @BeforeEach
-    void setup() {
-        outboxEventRepo.deleteAll();
-        assertEquals(0, outboxEventRepo.count());
-    }
+	@BeforeEach
+	void setup() {
+		outboxEventRepo.deleteAll();
+		assertEquals(0, outboxEventRepo.count());
+	}
 
-    @Test
-    void prepareCompletedPayment_existsInOutbox() {
-        preparePaymentAndAssert(PaymentStatus.COMPLETED, EventType.PAYMENT_COMPLETED);
-    }
+	@Test
+	void prepareCompletedPayment_existsInOutbox() {
+		preparePaymentAndAssert(PaymentStatus.COMPLETED, EventType.PAYMENT_COMPLETED);
+	}
 
-    @Test
-    void prepareCancelledPayment_existsInOutbox() {
-        preparePaymentAndAssert(PaymentStatus.FAILED, EventType.PAYMENT_FAILED);
-    }
+	@Test
+	void prepareCancelledPayment_existsInOutbox() {
+		preparePaymentAndAssert(PaymentStatus.FAILED, EventType.PAYMENT_FAILED);
+	}
 
-    @Test
-    void processEvent_invalidEventType_emptyOutbox() {
-        val json = getPaymentCompletedEventJson();
-        processEvent(EventType.ORDER_CREATED, json);
+	@Test
+	void processEvent_invalidEventType_emptyOutbox() {
+		val json = getPaymentCompletedEventJson();
+		processEvent(EventType.ORDER_CREATED, json);
 
-        assertEquals(0, outboxEventRepo.count());
-    }
+		assertEquals(0, outboxEventRepo.count());
+	}
 
-    @Test
-    void processEvent_invalidPayload_emptyOutbox() {
-        processEvent(EventType.PAYMENT_COMPLETED, "invalidPayload");
-        processEvent(EventType.PAYMENT_FAILED, "invalidPayload");
+	@Test
+	void processEvent_invalidPayload_emptyOutbox() {
+		processEvent(EventType.PAYMENT_COMPLETED, "invalidPayload");
+		processEvent(EventType.PAYMENT_FAILED, "invalidPayload");
 
-        assertEquals(0, outboxEventRepo.count());
-    }
+		assertEquals(0, outboxEventRepo.count());
+	}
 
-    /// Prepare a payment with the given status.
-    /// Assert that the event is saved to the outbox.
-    ///
-    /// @param status            The [PaymentStatus] of the payment.
-    /// @param expectedEventType The expected [EventType] of the event.
-    private void preparePaymentAndAssert(
-            PaymentStatus status,
-            EventType expectedEventType
-    ) {
-        val payment = new Payment(
-                UUID.randomUUID(),
-                UUID.randomUUID(),
-                OffsetDateTime.now(),
-                status,
-                199.0
-        );
-        paymentOutboxService.prepareEvent(payment);
+	/// Prepare a payment with the given status.
+	/// Assert that the event is saved to the outbox.
+	///
+	/// @param status            The [PaymentStatus] of the payment.
+	/// @param expectedEventType The expected [EventType] of the event.
+	private void preparePaymentAndAssert(
+		PaymentStatus status,
+		EventType expectedEventType
+	) {
+		val payment = new Payment(
+			UUID.randomUUID(),
+			UUID.randomUUID(),
+			OffsetDateTime.now(),
+			status,
+			199.0
+		);
+		paymentOutboxService.prepareEvent(payment);
 
-        assertEquals(1, outboxEventRepo.count());
-        assertEquals(1, outboxEventRepo.findAllByProcessedFalse().size());
+		assertEquals(1, outboxEventRepo.count());
+		assertEquals(1, outboxEventRepo.findAllByProcessedFalse().size());
 
-        val event = outboxEventRepo.findAllByProcessedFalse().getFirst();
+		val event = outboxEventRepo.findAllByProcessedFalse().getFirst();
 
-        assertNotNull(event);
-        assertNotNull(event.getEventId());
-        assertNotNull(event.getCreatedAt());
-        assertNotNull(event.getPayload());
-        assertEquals(expectedEventType, event.getEventType());
+		assertNotNull(event);
+		assertNotNull(event.getEventId());
+		assertNotNull(event.getCreatedAt());
+		assertNotNull(event.getPayload());
+		assertEquals(expectedEventType, event.getEventType());
 
-        paymentOutboxPoller.pollOutboxTable();
-        assertEquals(0, outboxEventRepo.findAllByProcessedFalse().size());
-    }
+		paymentOutboxPoller.pollOutboxTable();
+		assertEquals(0, outboxEventRepo.findAllByProcessedFalse().size());
+	}
 
-    /// Process an event in the outbox poller.
-    /// If the event type is invalid, the event should not be saved to the outbox.
-    /// If the event type is valid but the payload is invalid, the event should not be saved to the outbox.
-    /// If the event type and payload are valid, the event should be saved to the outbox.
-    ///
-    /// @param eventType The [EventType] of the event.
-    /// @param payload   The JSON payload of the event.
-    private void processEvent(
-            EventType eventType,
-            String payload
-    ) {
-        val entity = new OutboxEvent(
-                UUID.randomUUID(),
-                eventType,
-                payload,
-                OffsetDateTime.now(),
-                false
-        );
-        paymentOutboxPoller.process(entity);
-    }
+	/// Process an event in the outbox poller.
+	/// If the event type is invalid, the event should not be saved to the outbox.
+	/// If the event type is valid but the payload is invalid, the event should not be saved to the outbox.
+	/// If the event type and payload are valid, the event should be saved to the outbox.
+	///
+	/// @param eventType The [EventType] of the event.
+	/// @param payload   The JSON payload of the event.
+	private void processEvent(
+		EventType eventType,
+		String payload
+	) {
+		val entity = new OutboxEvent(
+			UUID.randomUUID(),
+			eventType,
+			payload,
+			OffsetDateTime.now(),
+			false
+		);
+		paymentOutboxPoller.process(entity);
+	}
 
-    /// Get a JSON string of an [PaymentCompletedEventDto].
-    ///
-    /// @return JSON string of an [PaymentCompletedEventDto].
-    private String getPaymentCompletedEventJson() {
-        val event = new PaymentCompletedEventDto(
-                UUID.randomUUID(),
-                UUID.randomUUID(),
-                UUID.randomUUID(),
-                199.0
-        );
-        return jsonMapper.writeValueAsString(event);
-    }
+	/// Get a JSON string of an [PaymentCompletedEventDto].
+	///
+	/// @return JSON string of an [PaymentCompletedEventDto].
+	private String getPaymentCompletedEventJson() {
+		val event = new PaymentCompletedEventDto(
+			UUID.randomUUID(),
+			UUID.randomUUID(),
+			UUID.randomUUID(),
+			199.0
+		);
+		return jsonMapper.writeValueAsString(event);
+	}
 }

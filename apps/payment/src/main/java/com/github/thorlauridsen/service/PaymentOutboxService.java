@@ -15,34 +15,34 @@ import org.springframework.stereotype.Service;
 @Service
 public class PaymentOutboxService {
 
-    private final OutboxEventRepo outboxRepo;
+	private final OutboxEventRepo outboxRepo;
 
-    /// Prepare an event to be saved to the outbox table.
-    /// This method will create a new event based on the payment status.
-    /// If the payment status is COMPLETED, a [PaymentCompletedEvent] will be created.
-    /// If the payment status is FAILED, a [PaymentFailedEvent] will be created.
-    /// The event will then be saved to the outbox table.
-    ///
-    /// @param payment [Payment]
-    public void prepareEvent(Payment payment) {
-        switch (payment.status()) {
-            case COMPLETED -> {
-                val event = new PaymentCompletedEvent(
-                        UUID.randomUUID(),
-                        payment.id(),
-                        payment.orderId(),
-                        payment.amount()
-                );
-                outboxRepo.save(event);
-            }
-            case FAILED -> {
-                val event = new PaymentFailedEvent(
-                        UUID.randomUUID(),
-                        payment.id(),
-                        payment.orderId()
-                );
-                outboxRepo.save(event);
-            }
-        }
-    }
+	/// Prepare an event to be saved to the outbox table.
+	/// This method will create a new event based on the payment status.
+	/// If the payment status is COMPLETED, a [PaymentCompletedEvent] will be created.
+	/// If the payment status is FAILED, a [PaymentFailedEvent] will be created.
+	/// The event will then be saved to the outbox table.
+	///
+	/// @param payment [Payment]
+	public void prepareEvent(Payment payment) {
+		switch (payment.status()) {
+			case COMPLETED -> {
+				val event = new PaymentCompletedEvent(
+					UUID.randomUUID(),
+					payment.id(),
+					payment.orderId(),
+					payment.amount()
+				);
+				outboxRepo.save(event);
+			}
+			case FAILED -> {
+				val event = new PaymentFailedEvent(
+					UUID.randomUUID(),
+					payment.id(),
+					payment.orderId()
+				);
+				outboxRepo.save(event);
+			}
+		}
+	}
 }

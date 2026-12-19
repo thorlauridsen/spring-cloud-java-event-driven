@@ -13,14 +13,14 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public abstract class BaseEventProducer<T extends BaseEventDto> {
 
-    private final SnsTemplate snsTemplate;
-    private final String topicArn;
+	private final SnsTemplate snsTemplate;
+	private final String topicArn;
 
-    /// Publish the event.
-    ///
-    /// @param event The event of type [T] to publish.
-    public void publish(T event) {
-        snsTemplate.convertAndSend(topicArn, event);
-        log.info("Published event: {} {}", event.getEventType(), event.getId());
-    }
+	/// Publish the event.
+	///
+	/// @param event The event of type [T] to publish.
+	public void publish(T event) {
+		snsTemplate.convertAndSend(topicArn, event);
+		log.info("Published event: {} {}", event.getEventType(), event.getId());
+	}
 }

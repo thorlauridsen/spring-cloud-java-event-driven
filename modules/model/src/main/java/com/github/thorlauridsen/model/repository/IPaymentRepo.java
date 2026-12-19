@@ -11,15 +11,15 @@ import java.util.UUID;
 /// This interface makes it easier to swap out the implementation of the repository if needed.
 public interface IPaymentRepo {
 
-    /// Save a payment in the database.
-    ///
-    /// @param payment [PaymentCreate] to save.
-    /// @return [Payment] model class.
-    Payment save(PaymentCreate payment);
+	/// Save a payment in the database.
+	///
+	/// @param payment [PaymentCreate] to save.
+	/// @return [Payment] model class.
+	Payment save(PaymentCreate payment);
 
-    /// Find a payment by order id.
-    ///
-    /// @param orderId UUID of the order related to the payment.
-    /// @return [Optional] of [Payment].
-    Optional<Payment> findByOrderId(UUID orderId);
+	/// Find a payment by order id.
+	///
+	/// @param orderId UUID of the order related to the payment.
+	/// @return [Optional] of [Payment].
+	Optional<Payment> findByOrderId(UUID orderId);
 }

@@ -6,11 +6,11 @@ import org.springframework.http.HttpStatus;
 /// Extends [DomainException].
 public class OrderNotFoundException extends DomainException {
 
-    /// Constructor for an order not found exception.
-    /// Sets the http status to [HttpStatus#NOT_FOUND].
-    ///
-    /// @param message The message of the exception.
-    public OrderNotFoundException(String message) {
-        super(message, HttpStatus.NOT_FOUND);
-    }
+	/// Constructor for an order not found exception.
+	/// Sets the http status to [HttpStatus#NOT_FOUND].
+	///
+	/// @param message The message of the exception.
+	public OrderNotFoundException(String message) {
+		super(message, HttpStatus.NOT_FOUND);
+	}
 }

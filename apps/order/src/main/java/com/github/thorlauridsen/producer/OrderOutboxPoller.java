@@ -19,43 +19,43 @@ import tools.jackson.databind.json.JsonMapper;
 @Slf4j
 public class OrderOutboxPoller extends BaseOutboxPoller {
 
-    private final OrderCreatedProducer orderCreatedProducer;
+	private final OrderCreatedProducer orderCreatedProducer;
 
-    /// Constructor for OrderOutboxPoller.
-    ///
-    /// @param jsonMapper           FasterXML Jackson [JsonMapper] for serialization/deserialization.
-    /// @param orderCreatedProducer [OrderCreatedProducer] to publish the order created event.
-    /// @param outboxEventRepo      [IOutboxEventRepo] for interacting with the outbox table.
-    public OrderOutboxPoller(
-            JsonMapper jsonMapper,
-            OrderCreatedProducer orderCreatedProducer,
-            IOutboxEventRepo outboxEventRepo
-    ) {
-        super(jsonMapper, outboxEventRepo);
-        this.orderCreatedProducer = orderCreatedProducer;
-    }
+	/// Constructor for OrderOutboxPoller.
+	///
+	/// @param jsonMapper           FasterXML Jackson [JsonMapper] for serialization/deserialization.
+	/// @param orderCreatedProducer [OrderCreatedProducer] to publish the order created event.
+	/// @param outboxEventRepo      [IOutboxEventRepo] for interacting with the outbox table.
+	public OrderOutboxPoller(
+		JsonMapper jsonMapper,
+		OrderCreatedProducer orderCreatedProducer,
+		IOutboxEventRepo outboxEventRepo
+	) {
+		super(jsonMapper, outboxEventRepo);
+		this.orderCreatedProducer = orderCreatedProducer;
+	}
 
-    /// Process the event from the outbox table.
-    /// This will publish the event to the appropriate topic.
-    ///
-    /// @param event [OutboxEvent] to process.
-    @Override
-    public void process(OutboxEvent event) {
-        try {
-            log.info("Publishing order event: {} - {}", event.eventType(), event.payload());
+	/// Process the event from the outbox table.
+	/// This will publish the event to the appropriate topic.
+	///
+	/// @param event [OutboxEvent] to process.
+	@Override
+	public void process(OutboxEvent event) {
+		try {
+			log.info("Publishing order event: {} - {}", event.eventType(), event.payload());
 
-            if (event.eventType() != EventType.ORDER_CREATED) {
-                log.warn("Invalid order event type: {}", event.eventType());
-                return;
-            }
-            val createdEvent = jsonMapper.readValue(event.payload(), OrderCreatedEventDto.class);
-            orderCreatedProducer.publish(createdEvent);
+			if (event.eventType() != EventType.ORDER_CREATED) {
+				log.warn("Invalid order event type: {}", event.eventType());
+				return;
+			}
+			val createdEvent = jsonMapper.readValue(event.payload(), OrderCreatedEventDto.class);
+			orderCreatedProducer.publish(createdEvent);
 
-            outboxEventRepo.markAsProcessed(event.eventId());
-            log.info("Successfully processed order outbox event: {} {}", event.eventType(), event.eventId());
+			outboxEventRepo.markAsProcessed(event.eventId());
+			log.info("Successfully processed order outbox event: {} {}", event.eventType(), event.eventId());
 
-        } catch (Exception e) {
-            log.error("Failed to process order event: {}", event.eventId(), e);
-        }
-    }
+		} catch (Exception e) {
+			log.error("Failed to process order event: {}", event.eventId(), e);
+		}
+	}
 }

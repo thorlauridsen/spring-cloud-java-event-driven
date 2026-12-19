@@ -1,7 +1,7 @@
 package com.github.thorlauridsen.service;
 
-import com.github.thorlauridsen.model.enumeration.OrderStatus;
 import com.github.thorlauridsen.model.Order;
+import com.github.thorlauridsen.model.enumeration.OrderStatus;
 import com.github.thorlauridsen.model.event.OrderCreatedEvent;
 import com.github.thorlauridsen.model.repository.IOutboxEventRepo;
 import java.util.UUID;
@@ -17,25 +17,25 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class OrderOutboxService {
 
-    private final IOutboxEventRepo outboxRepo;
+	private final IOutboxEventRepo outboxRepo;
 
-    /// Prepare an event to be saved to the outbox table.
-    /// This method will create a new event based on the order status.
-    /// If the order status is CREATED, a [OrderCreatedEvent] will be created.
-    /// The event will then be saved to the outbox table.
-    ///
-    /// @param order [Order]
-    public void prepareEvent(Order order) {
-        if (order.status() != OrderStatus.CREATED) {
-            log.warn("Could not prepare order with order status: {}", order.status());
-            return;
-        }
-        val event = new OrderCreatedEvent(
-                UUID.randomUUID(),
-                order.id(),
-                order.product(),
-                order.amount()
-        );
-        outboxRepo.save(event);
-    }
+	/// Prepare an event to be saved to the outbox table.
+	/// This method will create a new event based on the order status.
+	/// If the order status is CREATED, a [OrderCreatedEvent] will be created.
+	/// The event will then be saved to the outbox table.
+	///
+	/// @param order [Order]
+	public void prepareEvent(Order order) {
+		if (order.status() != OrderStatus.CREATED) {
+			log.warn("Could not prepare order with order status: {}", order.status());
+			return;
+		}
+		val event = new OrderCreatedEvent(
+			UUID.randomUUID(),
+			order.id(),
+			order.product(),
+			order.amount()
+		);
+		outboxRepo.save(event);
+	}
 }

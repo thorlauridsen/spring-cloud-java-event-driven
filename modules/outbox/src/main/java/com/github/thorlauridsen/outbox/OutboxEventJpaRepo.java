@@ -11,9 +11,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface OutboxEventJpaRepo extends JpaRepository<OutboxEventEntity, UUID> {
 
-    /// Find all unprocessed outbox events.
-    /// This will return a list of all outbox events where the processed flag is false.
-    ///
-    /// @return List of [OutboxEventEntity].
-    List<OutboxEventEntity> findAllByProcessedFalse();
+	/// Find all unprocessed outbox events.
+	/// This will return a list of all outbox events where the processed flag is false.
+	///
+	/// @return List of [OutboxEventEntity].
+	List<OutboxEventEntity> findAllByProcessedFalse();
 }

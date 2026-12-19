@@ -12,10 +12,11 @@ import java.util.UUID;
 /// @param createdAt time the event was created in the database.
 /// @param processed whether the event has been processed.
 public record OutboxEvent(
-        UUID eventId,
-        EventType eventType,
-        String payload,
-        OffsetDateTime createdAt,
-        Boolean processed
+	UUID eventId,
+	EventType eventType,
+	String payload,
+	OffsetDateTime createdAt,
+	Boolean processed
 ) {
+
 }

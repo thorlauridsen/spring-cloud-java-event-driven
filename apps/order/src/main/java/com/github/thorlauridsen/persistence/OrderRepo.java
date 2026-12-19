@@ -1,8 +1,8 @@
 package com.github.thorlauridsen.persistence;
 
-import com.github.thorlauridsen.model.enumeration.OrderStatus;
 import com.github.thorlauridsen.model.Order;
 import com.github.thorlauridsen.model.OrderCreate;
+import com.github.thorlauridsen.model.enumeration.OrderStatus;
 import com.github.thorlauridsen.model.repository.IOrderRepo;
 import java.util.Optional;
 import java.util.UUID;
@@ -23,41 +23,41 @@ import org.springframework.stereotype.Repository;
 @RequiredArgsConstructor
 public class OrderRepo implements IOrderRepo {
 
-    private final OrderJpaRepo jpaRepo;
+	private final OrderJpaRepo jpaRepo;
 
-    /// Create a new order with OrderStatus.CREATED.
-    ///
-    /// @param order [OrderCreate] for creating a new order.
-    /// @return [Order].
-    @Override
-    public Order create(OrderCreate order) {
-        val entity = new OrderEntity(
-                OrderStatus.CREATED,
-                order.product(),
-                order.amount()
-        );
-        val saved = jpaRepo.save(entity);
-        return saved.toModel();
-    }
+	/// Create a new order with OrderStatus.CREATED.
+	///
+	/// @param order [OrderCreate] for creating a new order.
+	/// @return [Order].
+	@Override
+	public Order create(OrderCreate order) {
+		val entity = new OrderEntity(
+			OrderStatus.CREATED,
+			order.product(),
+			order.amount()
+		);
+		val saved = jpaRepo.save(entity);
+		return saved.toModel();
+	}
 
-    /// Update an existing order.
-    ///
-    /// @param order [Order] to update.
-    /// @return [Order].
-    @Override
-    public Order update(Order order) {
-        val entity = OrderEntity.fromModel(order);
-        val saved = jpaRepo.save(entity);
-        return saved.toModel();
-    }
+	/// Update an existing order.
+	///
+	/// @param order [Order] to update.
+	/// @return [Order].
+	@Override
+	public Order update(Order order) {
+		val entity = OrderEntity.fromModel(order);
+		val saved = jpaRepo.save(entity);
+		return saved.toModel();
+	}
 
-    /// Find an order by id.
-    ///
-    /// @param id UUID of the order.
-    /// @return [Optional] of [Order].
-    @Override
-    public Optional<Order> findById(UUID id) {
-        val found = jpaRepo.findById(id);
-        return found.map(OrderEntity::toModel);
-    }
+	/// Find an order by id.
+	///
+	/// @param id UUID of the order.
+	/// @return [Optional] of [Order].
+	@Override
+	public Optional<Order> findById(UUID id) {
+		val found = jpaRepo.findById(id);
+		return found.map(OrderEntity::toModel);
+	}
 }

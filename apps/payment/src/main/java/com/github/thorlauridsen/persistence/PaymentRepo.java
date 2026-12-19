@@ -22,31 +22,31 @@ import org.springframework.stereotype.Repository;
 @RequiredArgsConstructor
 public class PaymentRepo implements IPaymentRepo {
 
-    private final PaymentJpaRepo jpaRepo;
+	private final PaymentJpaRepo jpaRepo;
 
-    /// Save a payment in the database.
-    /// This will create a new [PaymentEntity] and save it to the database.
-    ///
-    /// @param payment [PaymentCreate] object for creating a payment.
-    /// @return [Payment] model class.
-    @Override
-    public Payment save(PaymentCreate payment) {
-        val entity = new PaymentEntity(
-                payment.orderId(),
-                payment.status(),
-                payment.amount()
-        );
-        val saved = jpaRepo.save(entity);
-        return saved.toModel();
-    }
+	/// Save a payment in the database.
+	/// This will create a new [PaymentEntity] and save it to the database.
+	///
+	/// @param payment [PaymentCreate] object for creating a payment.
+	/// @return [Payment] model class.
+	@Override
+	public Payment save(PaymentCreate payment) {
+		val entity = new PaymentEntity(
+			payment.orderId(),
+			payment.status(),
+			payment.amount()
+		);
+		val saved = jpaRepo.save(entity);
+		return saved.toModel();
+	}
 
-    /// Find a payment by order id.
-    ///
-    /// @param orderId UUID of the order related to the payment.
-    /// @return [Optional] of [Payment].
-    @Override
-    public Optional<Payment> findByOrderId(UUID orderId) {
-        val found = jpaRepo.findByOrderId(orderId);
-        return found.map(PaymentEntity::toModel);
-    }
+	/// Find a payment by order id.
+	///
+	/// @param orderId UUID of the order related to the payment.
+	/// @return [Optional] of [Payment].
+	@Override
+	public Optional<Payment> findByOrderId(UUID orderId) {
+		val found = jpaRepo.findByOrderId(orderId);
+		return found.map(PaymentEntity::toModel);
+	}
 }

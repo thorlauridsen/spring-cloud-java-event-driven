@@ -1,0 +1,34 @@
+# http://editorconfig.org
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{kt,java,gradle,class}]
+indent_style = tab
+tab_width = 3
+indent_size = tab
+max_line_length = 110
+
+[*.java]
+ij_continuation_indent_size = 3
+ij_java_doc_do_not_wrap_if_one_line = false
+ij_java_imports_layout = *, |, $*
+ij_java_class_count_to_use_import_on_demand = 999
+ij_java_names_count_to_use_import_on_demand = 999
+ij_java_keep_blank_lines_in_code = 1
+ij_java_keep_blank_lines_in_declarations = 1
+ij_java_keep_blank_lines_before_right_brace = 1
+ij_java_blank_lines_after_class_header = 1
+ij_java_binary_operation_sign_on_next_line = true
+ij_java_ternary_operation_signs_on_next_line = true
+ij_java_call_parameters_wrap = on_every_item
+ij_java_call_parameters_new_line_after_left_paren = true
+ij_java_call_parameters_right_paren_on_new_line = true
+ij_java_method_parameters_wrap = on_every_item
+ij_java_method_parameters_new_line_after_left_paren = true
+ij_java_method_parameters_right_paren_on_new_line = true

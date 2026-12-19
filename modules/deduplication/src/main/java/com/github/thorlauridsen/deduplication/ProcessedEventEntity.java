@@ -18,39 +18,39 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ProcessedEventEntity {
 
-    @Id
-    private UUID eventId;
+	@Id
+	private UUID eventId;
 
-    @Column(nullable = false)
-    private OffsetDateTime processedAt;
+	@Column(nullable = false)
+	private OffsetDateTime processedAt;
 
-    /// Constructor for ProcessedEventEntity.
-    ///
-    /// @param eventId     UUID of the processed event.
-    /// @param processedAt time the event was processed.
-    private ProcessedEventEntity(
-            UUID eventId,
-            OffsetDateTime processedAt
-    ) {
-        this.eventId = eventId;
-        this.processedAt = processedAt;
-    }
+	/// Constructor for ProcessedEventEntity.
+	///
+	/// @param eventId     UUID of the processed event.
+	/// @param processedAt time the event was processed.
+	private ProcessedEventEntity(
+		UUID eventId,
+		OffsetDateTime processedAt
+	) {
+		this.eventId = eventId;
+		this.processedAt = processedAt;
+	}
 
-    /// Method to convert [ProcessedEventEntity] to [ProcessedEvent] model.
-    ///
-    /// @return [ProcessedEvent].
-    public ProcessedEvent toModel() {
-        return new ProcessedEvent(eventId, processedAt);
-    }
+	/// Method to convert [ProcessedEventEntity] to [ProcessedEvent] model.
+	///
+	/// @return [ProcessedEvent].
+	public ProcessedEvent toModel() {
+		return new ProcessedEvent(eventId, processedAt);
+	}
 
-    /// Method to convert [ProcessedEvent] model to [ProcessedEventEntity].
-    ///
-    /// @param processedEvent [ProcessedEvent] model.
-    /// @return [ProcessedEventEntity].
-    public static ProcessedEventEntity fromModel(ProcessedEvent processedEvent) {
-        return new ProcessedEventEntity(
-                processedEvent.eventId(),
-                processedEvent.processedAt()
-        );
-    }
+	/// Method to convert [ProcessedEvent] model to [ProcessedEventEntity].
+	///
+	/// @param processedEvent [ProcessedEvent] model.
+	/// @return [ProcessedEventEntity].
+	public static ProcessedEventEntity fromModel(ProcessedEvent processedEvent) {
+		return new ProcessedEventEntity(
+			processedEvent.eventId(),
+			processedEvent.processedAt()
+		);
+	}
 }

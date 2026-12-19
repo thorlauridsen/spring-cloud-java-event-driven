@@ -9,4 +9,5 @@ import org.springframework.stereotype.Repository;
 /// It extends the [JpaRepository] interface which allows us to easily define CRUD methods.
 @Repository
 public interface OrderJpaRepo extends JpaRepository<OrderEntity, UUID> {
+
 }

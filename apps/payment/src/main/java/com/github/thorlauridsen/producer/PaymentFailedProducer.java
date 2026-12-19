@@ -10,15 +10,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class PaymentFailedProducer extends BaseEventProducer<PaymentFailedEventDto> {
 
-    /// Constructor for PaymentFailedProducer.
-    /// The topic ARN is defined in application.yml.
-    ///
-    /// @param snsTemplate [SnsTemplate] to publish the event to the SNS topic.
-    /// @param topicArn    The SNS topic ARN to publish the event to.
-    public PaymentFailedProducer(
-            SnsTemplate snsTemplate,
-            @Value("${app.topics.payment-failed}") String topicArn
-    ) {
-        super(snsTemplate, topicArn);
-    }
+	/// Constructor for PaymentFailedProducer.
+	/// The topic ARN is defined in application.yml.
+	///
+	/// @param snsTemplate [SnsTemplate] to publish the event to the SNS topic.
+	/// @param topicArn    The SNS topic ARN to publish the event to.
+	public PaymentFailedProducer(
+		SnsTemplate snsTemplate,
+		@Value("${app.topics.payment-failed}") String topicArn
+	) {
+		super(snsTemplate, topicArn);
+	}
 }

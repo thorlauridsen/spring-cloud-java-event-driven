@@ -17,17 +17,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class PaymentController implements IPaymentController {
 
-    private final PaymentService paymentService;
+	private final PaymentService paymentService;
 
-    /// Get method for payment.
-    /// This method will convert the model to a DTO and return it.
-    ///
-    /// @param orderId UUID of the order related to the payment.
-    /// @return [ResponseEntity] with [PaymentDto].
-    /// @throws PaymentNotFoundException if the payment is not found.
-    @Override
-    public ResponseEntity<PaymentDto> getByOrderId(UUID orderId) throws PaymentNotFoundException {
-        val payment = paymentService.findByOrderId(orderId);
-        return ResponseEntity.ok(PaymentDto.fromModel(payment));
-    }
+	/// Get method for payment.
+	/// This method will convert the model to a DTO and return it.
+	///
+	/// @param orderId UUID of the order related to the payment.
+	/// @return [ResponseEntity] with [PaymentDto].
+	/// @throws PaymentNotFoundException if the payment is not found.
+	@Override
+	public ResponseEntity<PaymentDto> getByOrderId(UUID orderId) throws PaymentNotFoundException {
+		val payment = paymentService.findByOrderId(orderId);
+		return ResponseEntity.ok(PaymentDto.fromModel(payment));
+	}
 }

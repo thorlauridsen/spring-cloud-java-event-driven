@@ -13,49 +13,54 @@ import tools.jackson.databind.json.JsonMapper;
 @Slf4j
 public class PaymentCompletedConsumer extends BaseEventConsumer<PaymentCompletedEventDto> {
 
-    private final OrderService orderService;
+	private final OrderService orderService;
 
-    /// Constructor for PaymentCompletedConsumer.
-    ///
-    /// @param jsonMapper   FasterXML Jackson [JsonMapper] for serialization/deserialization.
-    /// @param orderService [OrderService] to process consumed events.
-    public PaymentCompletedConsumer(
-            JsonMapper jsonMapper,
-            OrderService orderService
-    ) {
-        super(jsonMapper);
-        this.orderService = orderService;
-    }
+	/// Constructor for PaymentCompletedConsumer.
+	///
+	/// @param jsonMapper   FasterXML Jackson [JsonMapper] for serialization/deserialization.
+	/// @param orderService [OrderService] to process consumed events.
+	public PaymentCompletedConsumer(
+		JsonMapper jsonMapper,
+		OrderService orderService
+	) {
+		super(jsonMapper);
+		this.orderService = orderService;
+	}
 
-    /// Process the event in the [OrderService].
-    /// The event is converted to a model and processed in the [OrderService].
-    ///
-    /// @param event [PaymentCompletedEventDto] to process.
-    @Override
-    protected void processEvent(PaymentCompletedEventDto event) {
-        try {
-            orderService.processPaymentCompleted(event.toModel());
-        } catch (Exception ex) {
-            log.error("Failed to process payment completed event: {} {}", event.getEventType(), event.getId(), ex);
-        }
-    }
+	/// Process the event in the [OrderService].
+	/// The event is converted to a model and processed in the [OrderService].
+	///
+	/// @param event [PaymentCompletedEventDto] to process.
+	@Override
+	protected void processEvent(PaymentCompletedEventDto event) {
+		try {
+			orderService.processPaymentCompleted(event.toModel());
+		} catch (Exception ex) {
+			log.error(
+				"Failed to process payment completed event: {} {}",
+				event.getEventType(),
+				event.getId(),
+				ex
+			);
+		}
+	}
 
-    /// Listen for messages on the SQS queue.
-    /// The queue ARN is defined in application.yml.
-    ///
-    /// @param json The JSON message from the SQS queue as a String.
-    @Override
-    @SqsListener("${app.queues.payment-completed}")
-    public void listen(String json) {
-        super.listen(json);
-    }
+	/// Listen for messages on the SQS queue.
+	/// The queue ARN is defined in application.yml.
+	///
+	/// @param json The JSON message from the SQS queue as a String.
+	@Override
+	@SqsListener("${app.queues.payment-completed}")
+	public void listen(String json) {
+		super.listen(json);
+	}
 
-    /// Get the class of the event that this consumer consumes.
-    /// This is used for FasterXML Jackson deserialization.
-    ///
-    /// @return [PaymentCompletedEventDto].
-    @Override
-    protected Class<PaymentCompletedEventDto> getEventClass() {
-        return PaymentCompletedEventDto.class;
-    }
+	/// Get the class of the event that this consumer consumes.
+	/// This is used for FasterXML Jackson deserialization.
+	///
+	/// @return [PaymentCompletedEventDto].
+	@Override
+	protected Class<PaymentCompletedEventDto> getEventClass() {
+		return PaymentCompletedEventDto.class;
+	}
 }

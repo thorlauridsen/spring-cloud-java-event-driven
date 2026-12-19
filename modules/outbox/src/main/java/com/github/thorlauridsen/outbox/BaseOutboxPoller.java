@@ -24,29 +24,29 @@ import tools.jackson.databind.json.JsonMapper;
 @Slf4j
 public abstract class BaseOutboxPoller {
 
-    protected final JsonMapper jsonMapper;
-    protected final IOutboxEventRepo outboxEventRepo;
+	protected final JsonMapper jsonMapper;
+	protected final IOutboxEventRepo outboxEventRepo;
 
-    /// Polls the outbox table every 5 seconds and processes unprocessed events.
-    /// Find all events that have not been processed yet and process them.
-    @Scheduled(fixedDelay = 5000)
-    @Transactional
-    public void pollOutboxTable() {
-        val events = outboxEventRepo.findAllByProcessedFalse();
+	/// Polls the outbox table every 5 seconds and processes unprocessed events.
+	/// Find all events that have not been processed yet and process them.
+	@Scheduled(fixedDelay = 5000)
+	@Transactional
+	public void pollOutboxTable() {
+		val events = outboxEventRepo.findAllByProcessedFalse();
 
-        if (events.isEmpty()) {
-            return;
-        }
-        log.info("Found {} unprocessed events. Processing...", events.size());
+		if (events.isEmpty()) {
+			return;
+		}
+		log.info("Found {} unprocessed events. Processing...", events.size());
 
-        for (val event : events) {
-            process(event);
-        }
-    }
+		for (val event : events) {
+			process(event);
+		}
+	}
 
-    /// Abstract method for processing an unprocessed event.
-    /// This method must be implemented for any class that extends BaseOutboxPoller.
-    ///
-    /// @param event [OutboxEvent] event to be processed.
-    protected abstract void process(OutboxEvent event);
+	/// Abstract method for processing an unprocessed event.
+	/// This method must be implemented for any class that extends BaseOutboxPoller.
+	///
+	/// @param event [OutboxEvent] event to be processed.
+	protected abstract void process(OutboxEvent event);
 }

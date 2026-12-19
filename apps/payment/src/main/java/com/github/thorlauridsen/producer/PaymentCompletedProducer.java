@@ -10,15 +10,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class PaymentCompletedProducer extends BaseEventProducer<PaymentCompletedEventDto> {
 
-    /// Constructor for PaymentCompletedProducer.
-    /// The topic ARN is defined in application.yml.
-    ///
-    /// @param snsTemplate [SnsTemplate] for publishing events.
-    /// @param topicArn    The SNS topic ARN to publish the event to.
-    public PaymentCompletedProducer(
-            SnsTemplate snsTemplate,
-            @Value("${app.topics.payment-completed}") String topicArn
-    ) {
-        super(snsTemplate, topicArn);
-    }
+	/// Constructor for PaymentCompletedProducer.
+	/// The topic ARN is defined in application.yml.
+	///
+	/// @param snsTemplate [SnsTemplate] for publishing events.
+	/// @param topicArn    The SNS topic ARN to publish the event to.
+	public PaymentCompletedProducer(
+		SnsTemplate snsTemplate,
+		@Value("${app.topics.payment-completed}") String topicArn
+	) {
+		super(snsTemplate, topicArn);
+	}
 }

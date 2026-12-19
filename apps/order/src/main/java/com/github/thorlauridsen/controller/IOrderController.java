@@ -28,41 +28,41 @@ import static com.github.thorlauridsen.controller.BaseEndpoint.ORDER_BASE_ENDPOI
 @RequestMapping(ORDER_BASE_ENDPOINT)
 public interface IOrderController {
 
-    /// Create an order.
-    ///
-    /// @return [ResponseEntity] with [OrderDto].
-    @PostMapping("/create")
-    @Operation(
-            summary = "Save an order",
-            description = "Save an order"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Order successfully created"
-    )
-    ResponseEntity<OrderDto> create(@RequestBody OrderCreateDto dto);
+	/// Create an order.
+	///
+	/// @return [ResponseEntity] with [OrderDto].
+	@PostMapping("/create")
+	@Operation(
+		summary = "Save an order",
+		description = "Save an order"
+	)
+	@ApiResponse(
+		responseCode = "200",
+		description = "Order successfully created"
+	)
+	ResponseEntity<OrderDto> create(@RequestBody OrderCreateDto dto);
 
-    /// Get order given an id.
-    ///
-    /// @param id UUID of the order to retrieve.
-    /// @return [ResponseEntity] with [OrderDto].
-    /// @throws OrderNotFoundException if the order is not found.
-    @GetMapping("/{id}")
-    @Operation(
-            summary = "Retrieve an order given an id",
-            description = "Retrieve an order given an id"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Successfully retrieved order"
-    )
-    @ApiResponse(
-            responseCode = "404",
-            description = "Order not found with given id",
-            content = @Content(schema = @Schema(implementation = ErrorDto.class))
-    )
-    ResponseEntity<OrderDto> get(
-            @Parameter(description = "UUID of the order to retrieve", required = true)
-            @PathVariable UUID id
-    ) throws OrderNotFoundException;
+	/// Get order given an id.
+	///
+	/// @param id UUID of the order to retrieve.
+	/// @return [ResponseEntity] with [OrderDto].
+	/// @throws OrderNotFoundException if the order is not found.
+	@GetMapping("/{id}")
+	@Operation(
+		summary = "Retrieve an order given an id",
+		description = "Retrieve an order given an id"
+	)
+	@ApiResponse(
+		responseCode = "200",
+		description = "Successfully retrieved order"
+	)
+	@ApiResponse(
+		responseCode = "404",
+		description = "Order not found with given id",
+		content = @Content(schema = @Schema(implementation = ErrorDto.class))
+	)
+	ResponseEntity<OrderDto> get(
+		@Parameter(description = "UUID of the order to retrieve", required = true)
+		@PathVariable UUID id
+	) throws OrderNotFoundException;
 }

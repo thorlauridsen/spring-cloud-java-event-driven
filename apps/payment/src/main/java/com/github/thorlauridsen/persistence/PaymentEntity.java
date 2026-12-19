@@ -1,7 +1,7 @@
 package com.github.thorlauridsen.persistence;
 
-import com.github.thorlauridsen.model.enumeration.PaymentStatus;
 import com.github.thorlauridsen.model.Payment;
+import com.github.thorlauridsen.model.enumeration.PaymentStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,46 +17,46 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class PaymentEntity {
 
-    @Id
-    @GeneratedValue
-    private UUID id;
+	@Id
+	@GeneratedValue
+	private UUID id;
 
-    @Column(nullable = false, unique = true)
-    private UUID orderId;
+	@Column(nullable = false, unique = true)
+	private UUID orderId;
 
-    @Column(nullable = false)
-    private OffsetDateTime time;
+	@Column(nullable = false)
+	private OffsetDateTime time;
 
-    @Column(nullable = false)
-    private PaymentStatus status;
+	@Column(nullable = false)
+	private PaymentStatus status;
 
-    @Column(nullable = false)
-    private double amount;
+	@Column(nullable = false)
+	private double amount;
 
-    /// Constructor for creating a new instance of PaymentEntity.
-    /// This contains only the necessary fields for creating
-    /// a new instance to be saved in the database.
-    public PaymentEntity(
-            UUID orderId,
-            PaymentStatus status,
-            double amount
-    ) {
-        this.orderId = orderId;
-        this.time = OffsetDateTime.now();
-        this.status = status;
-        this.amount = amount;
-    }
+	/// Constructor for creating a new instance of PaymentEntity.
+	/// This contains only the necessary fields for creating
+	/// a new instance to be saved in the database.
+	public PaymentEntity(
+		UUID orderId,
+		PaymentStatus status,
+		double amount
+	) {
+		this.orderId = orderId;
+		this.time = OffsetDateTime.now();
+		this.status = status;
+		this.amount = amount;
+	}
 
-    /// Method to convert [PaymentEntity] to [Payment] model.
-    ///
-    /// @return [Payment].
-    public Payment toModel() {
-        return new Payment(
-                id,
-                orderId,
-                time,
-                status,
-                amount
-        );
-    }
+	/// Method to convert [PaymentEntity] to [Payment] model.
+	///
+	/// @return [Payment].
+	public Payment toModel() {
+		return new Payment(
+			id,
+			orderId,
+			time,
+			status,
+			amount
+		);
+	}
 }

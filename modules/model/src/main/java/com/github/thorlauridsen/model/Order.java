@@ -12,29 +12,29 @@ import java.util.UUID;
 /// @param product description of product.
 /// @param amount  amount to be paid.
 public record Order(
-        UUID id,
-        OffsetDateTime time,
-        OrderStatus status,
-        String product,
-        double amount
+	UUID id,
+	OffsetDateTime time,
+	OrderStatus status,
+	String product,
+	double amount
 ) {
 
-    /// Static method to update the status of an order.
-    /// This method is provided to increase immutability.
-    ///
-    /// @param order     [Order]
-    /// @param newStatus [OrderStatus]
-    /// @return [Order] with newly updated [OrderStatus].
-    public static Order updateStatus(
-            Order order,
-            OrderStatus newStatus
-    ) {
-        return new Order(
-                order.id(),
-                order.time(),
-                newStatus,
-                order.product(),
-                order.amount()
-        );
-    }
+	/// Static method to update the status of an order.
+	/// This method is provided to increase immutability.
+	///
+	/// @param order     [Order]
+	/// @param newStatus [OrderStatus]
+	/// @return [Order] with newly updated [OrderStatus].
+	public static Order updateStatus(
+		Order order,
+		OrderStatus newStatus
+	) {
+		return new Order(
+			order.id(),
+			order.time(),
+			newStatus,
+			order.product(),
+			order.amount()
+		);
+	}
 }

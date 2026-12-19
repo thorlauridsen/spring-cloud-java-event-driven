@@ -18,27 +18,27 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class OrderController implements IOrderController {
 
-    private final OrderService orderService;
+	private final OrderService orderService;
 
-    /// Method to create a new order.
-    ///
-    /// @param dto Input DTO for creating an order.
-    /// @return [ResponseEntity] with [OrderDto].
-    @Override
-    public ResponseEntity<OrderDto> create(OrderCreateDto dto) {
-        val order = orderService.create(dto.toModel());
-        return ResponseEntity.ok(OrderDto.fromModel(order));
-    }
+	/// Method to create a new order.
+	///
+	/// @param dto Input DTO for creating an order.
+	/// @return [ResponseEntity] with [OrderDto].
+	@Override
+	public ResponseEntity<OrderDto> create(OrderCreateDto dto) {
+		val order = orderService.create(dto.toModel());
+		return ResponseEntity.ok(OrderDto.fromModel(order));
+	}
 
-    /// Get order given an id.
-    /// This method will convert the model to a DTO and return it.
-    ///
-    /// @param id UUID of the order to retrieve.
-    /// @return [ResponseEntity] with [OrderDto].
-    /// @throws OrderNotFoundException if the order is not found.
-    @Override
-    public ResponseEntity<OrderDto> get(UUID id) throws OrderNotFoundException {
-        val order = orderService.findById(id);
-        return ResponseEntity.ok(OrderDto.fromModel(order));
-    }
+	/// Get order given an id.
+	/// This method will convert the model to a DTO and return it.
+	///
+	/// @param id UUID of the order to retrieve.
+	/// @return [ResponseEntity] with [OrderDto].
+	/// @throws OrderNotFoundException if the order is not found.
+	@Override
+	public ResponseEntity<OrderDto> get(UUID id) throws OrderNotFoundException {
+		val order = orderService.findById(id);
+		return ResponseEntity.ok(OrderDto.fromModel(order));
+	}
 }

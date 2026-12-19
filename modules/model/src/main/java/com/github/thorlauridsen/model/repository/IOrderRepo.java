@@ -11,21 +11,21 @@ import java.util.UUID;
 /// This interface makes it easier to swap out the implementation of the repository if needed.
 public interface IOrderRepo {
 
-    /// Create a new order.
-    ///
-    /// @param order [OrderCreate] for creating a new order.
-    /// @return [Order].
-    Order create(OrderCreate order);
+	/// Create a new order.
+	///
+	/// @param order [OrderCreate] for creating a new order.
+	/// @return [Order].
+	Order create(OrderCreate order);
 
-    /// Update an existing order.
-    ///
-    /// @param order [Order] to update.
-    /// @return [Order].
-    Order update(Order order);
+	/// Update an existing order.
+	///
+	/// @param order [Order] to update.
+	/// @return [Order].
+	Order update(Order order);
 
-    /// Find an order by its id.
-    ///
-    /// @param id [UUID] of the order to find.
-    /// @return [Optional] of [Order].
-    Optional<Order> findById(UUID id);
+	/// Find an order by its id.
+	///
+	/// @param id [UUID] of the order to find.
+	/// @return [Optional] of [Order].
+	Optional<Order> findById(UUID id);
 }

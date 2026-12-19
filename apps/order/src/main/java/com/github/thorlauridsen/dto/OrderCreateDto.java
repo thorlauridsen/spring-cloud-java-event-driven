@@ -9,26 +9,26 @@ import io.swagger.v3.oas.annotations.media.Schema;
 /// @param product description of product.
 /// @param amount  amount to be paid.
 @Schema(
-        description = "Data transfer object for creating a new order",
-        example = """
-                {
-                    "product": "Computer",
-                    "amount": 199.0
-                }
-                """
+	description = "Data transfer object for creating a new order",
+	example = """
+		{
+		    "product": "Computer",
+		    "amount": 199.0
+		}
+		"""
 )
 public record OrderCreateDto(
-        @JsonProperty("product") String product,
-        @JsonProperty("amount") double amount
+	@JsonProperty("product") String product,
+	@JsonProperty("amount") double amount
 ) {
 
-    /// Method to convert [OrderCreateDto] to [OrderCreate] model.
-    ///
-    /// @return [OrderCreate].
-    public OrderCreate toModel() {
-        return new OrderCreate(
-                product,
-                amount
-        );
-    }
+	/// Method to convert [OrderCreateDto] to [OrderCreate] model.
+	///
+	/// @return [OrderCreate].
+	public OrderCreate toModel() {
+		return new OrderCreate(
+			product,
+			amount
+		);
+	}
 }

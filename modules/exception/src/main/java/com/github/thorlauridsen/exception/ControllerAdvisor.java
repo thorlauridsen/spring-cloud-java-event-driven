@@ -15,41 +15,41 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 @Slf4j
 public class ControllerAdvisor extends ResponseEntityExceptionHandler {
 
-    /// Handles all domain exceptions.
-    /// If any [DomainException] is thrown, this method will
-    /// catch it and return a response entity with an [ErrorDto].
-    /// The returned HTTP status code will be derived from the specific [DomainException].
-    ///
-    /// @param exception The domain exception to handle.
-    /// @return A response entity with an [ErrorDto].
-    @ExceptionHandler(DomainException.class)
-    public ResponseEntity<ErrorDto> handleDomainException(DomainException exception) {
-        return error(exception, exception.getHttpStatus());
-    }
+	/// Handles all domain exceptions.
+	/// If any [DomainException] is thrown, this method will
+	/// catch it and return a response entity with an [ErrorDto].
+	/// The returned HTTP status code will be derived from the specific [DomainException].
+	///
+	/// @param exception The domain exception to handle.
+	/// @return A response entity with an [ErrorDto].
+	@ExceptionHandler(DomainException.class)
+	public ResponseEntity<ErrorDto> handleDomainException(DomainException exception) {
+		return error(exception, exception.getHttpStatus());
+	}
 
-    /// Handles all exceptions.
-    /// If any exception is thrown, this method will catch it and return a response entity with an [ErrorDto].
-    /// Returns an HTTP 500 status code if no domain exception is thrown.
-    ///
-    /// @param exception The exception to handle.
-    /// @return A response entity with an [ErrorDto].
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorDto> handleEverything(Exception exception) {
-        return error(exception, HttpStatus.INTERNAL_SERVER_ERROR);
-    }
+	/// Handles all exceptions.
+	/// If any exception is thrown, this method will catch it and return a response entity with an [ErrorDto].
+	/// Returns an HTTP 500 status code if no domain exception is thrown.
+	///
+	/// @param exception The exception to handle.
+	/// @return A response entity with an [ErrorDto].
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<ErrorDto> handleEverything(Exception exception) {
+		return error(exception, HttpStatus.INTERNAL_SERVER_ERROR);
+	}
 
-    /// Log exception and return a response entity with an [ErrorDto].
-    ///
-    /// @param exception  [Exception].
-    /// @param httpStatus [HttpStatus].
-    private ResponseEntity<ErrorDto> error(
-            Exception exception,
-            HttpStatus httpStatus
-    ) {
-        val message = exception.getMessage() != null ? exception.getMessage() : "An unexpected error occurred";
-        val errorDto = new ErrorDto(message, OffsetDateTime.now());
+	/// Log exception and return a response entity with an [ErrorDto].
+	///
+	/// @param exception  [Exception].
+	/// @param httpStatus [HttpStatus].
+	private ResponseEntity<ErrorDto> error(
+		Exception exception,
+		HttpStatus httpStatus
+	) {
+		val message = exception.getMessage() != null ? exception.getMessage() : "An unexpected error occurred";
+		val errorDto = new ErrorDto(message, OffsetDateTime.now());
 
-        log.error(exception.getMessage(), exception);
-        return ResponseEntity.status(httpStatus).body(errorDto);
-    }
+		log.error(exception.getMessage(), exception);
+		return ResponseEntity.status(httpStatus).body(errorDto);
+	}
 }

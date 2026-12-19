@@ -18,53 +18,53 @@ import tools.jackson.databind.json.JsonMapper;
 @Slf4j
 public class PaymentOutboxPoller extends BaseOutboxPoller {
 
-    private final PaymentCompletedProducer paymentCompletedProducer;
-    private final PaymentFailedProducer paymentFailedProducer;
+	private final PaymentCompletedProducer paymentCompletedProducer;
+	private final PaymentFailedProducer paymentFailedProducer;
 
-    /// Constructor for PaymentOutboxPoller.
-    ///
-    /// @param jsonMapper               FasterXML Jackson [JsonMapper] for serialization/deserialization.
-    /// @param outboxEventRepo          [IOutboxEventRepo] for interacting with the outbox table.
-    /// @param paymentCompletedProducer [PaymentCompletedProducer] for publishing payment completed events.
-    /// @param paymentFailedProducer    [PaymentFailedProducer] for publishing payment failed events.
-    public PaymentOutboxPoller(
-            JsonMapper jsonMapper,
-            IOutboxEventRepo outboxEventRepo,
-            PaymentCompletedProducer paymentCompletedProducer,
-            PaymentFailedProducer paymentFailedProducer
-    ) {
-        super(jsonMapper, outboxEventRepo);
-        this.paymentCompletedProducer = paymentCompletedProducer;
-        this.paymentFailedProducer = paymentFailedProducer;
-    }
+	/// Constructor for PaymentOutboxPoller.
+	///
+	/// @param jsonMapper               FasterXML Jackson [JsonMapper] for serialization/deserialization.
+	/// @param outboxEventRepo          [IOutboxEventRepo] for interacting with the outbox table.
+	/// @param paymentCompletedProducer [PaymentCompletedProducer] for publishing payment completed events.
+	/// @param paymentFailedProducer    [PaymentFailedProducer] for publishing payment failed events.
+	public PaymentOutboxPoller(
+		JsonMapper jsonMapper,
+		IOutboxEventRepo outboxEventRepo,
+		PaymentCompletedProducer paymentCompletedProducer,
+		PaymentFailedProducer paymentFailedProducer
+	) {
+		super(jsonMapper, outboxEventRepo);
+		this.paymentCompletedProducer = paymentCompletedProducer;
+		this.paymentFailedProducer = paymentFailedProducer;
+	}
 
-    /// Process the event from the outbox table.
-    /// This will publish the event to the appropriate topic.
-    ///
-    /// @param event [OutboxEvent] to process.
-    @Override
-    public void process(OutboxEvent event) {
-        try {
-            log.info("Publishing payment event: {} - {}", event.eventType(), event.payload());
+	/// Process the event from the outbox table.
+	/// This will publish the event to the appropriate topic.
+	///
+	/// @param event [OutboxEvent] to process.
+	@Override
+	public void process(OutboxEvent event) {
+		try {
+			log.info("Publishing payment event: {} - {}", event.eventType(), event.payload());
 
-            switch (event.eventType()) {
-                case PAYMENT_COMPLETED:
-                    var completedEvent = jsonMapper.readValue(event.payload(), PaymentCompletedEventDto.class);
-                    paymentCompletedProducer.publish(completedEvent);
-                    break;
-                case PAYMENT_FAILED:
-                    var failedEvent = jsonMapper.readValue(event.payload(), PaymentFailedEventDto.class);
-                    paymentFailedProducer.publish(failedEvent);
-                    break;
-                default:
-                    log.warn("Invalid payment event type: {}", event.eventType());
-                    return;
-            }
-            outboxEventRepo.markAsProcessed(event.eventId());
-            log.info("Successfully processed payment outbox event: {} {}", event.eventType(), event.eventId());
+			switch (event.eventType()) {
+				case PAYMENT_COMPLETED:
+					var completedEvent = jsonMapper.readValue(event.payload(), PaymentCompletedEventDto.class);
+					paymentCompletedProducer.publish(completedEvent);
+					break;
+				case PAYMENT_FAILED:
+					var failedEvent = jsonMapper.readValue(event.payload(), PaymentFailedEventDto.class);
+					paymentFailedProducer.publish(failedEvent);
+					break;
+				default:
+					log.warn("Invalid payment event type: {}", event.eventType());
+					return;
+			}
+			outboxEventRepo.markAsProcessed(event.eventId());
+			log.info("Successfully processed payment outbox event: {} {}", event.eventType(), event.eventId());
 
-        } catch (Exception e) {
-            log.error("Failed to process payment event: {}", event.eventId(), e);
-        }
-    }
+		} catch (Exception e) {
+			log.error("Failed to process payment event: {}", event.eventId(), e);
+		}
+	}
 }

@@ -10,15 +10,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class OrderCreatedProducer extends BaseEventProducer<OrderCreatedEventDto> {
 
-    /// Constructor for OrderCreatedProducer.
-    /// The topic ARN is defined in application.yml.
-    ///
-    /// @param snsTemplate [SnsTemplate] to send the event to the SNS topic.
-    /// @param topicArn    The SNS topic ARN to publish the event to.
-    public OrderCreatedProducer(
-            SnsTemplate snsTemplate,
-            @Value("${app.topics.order-created}") String topicArn
-    ) {
-        super(snsTemplate, topicArn);
-    }
+	/// Constructor for OrderCreatedProducer.
+	/// The topic ARN is defined in application.yml.
+	///
+	/// @param snsTemplate [SnsTemplate] to send the event to the SNS topic.
+	/// @param topicArn    The SNS topic ARN to publish the event to.
+	public OrderCreatedProducer(
+		SnsTemplate snsTemplate,
+		@Value("${app.topics.order-created}") String topicArn
+	) {
+		super(snsTemplate, topicArn);
+	}
 }

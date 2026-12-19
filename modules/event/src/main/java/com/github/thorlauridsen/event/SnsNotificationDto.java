@@ -18,15 +18,16 @@ import java.util.UUID;
 /// @param signature         Signature as string.
 /// @param signingCertURL    URL to the signing certificate.
 public record SnsNotificationDto(
-        @JsonProperty("Type") String type,
-        @JsonProperty("MessageId") UUID messageId,
-        @JsonProperty("TopicArn") String topicArn,
-        @JsonProperty("Message") String message,
-        @JsonProperty("Timestamp") OffsetDateTime timestamp,
-        @JsonProperty("UnsubscribeURL") String unsubscribeURL,
-        @JsonProperty("MessageAttributes") Map<String, SnsMessageAttributeDto> messageAttributes,
-        @JsonProperty("SignatureVersion") String signatureVersion,
-        @JsonProperty("Signature") String signature,
-        @JsonProperty("SigningCertURL") String signingCertURL
+	@JsonProperty("Type") String type,
+	@JsonProperty("MessageId") UUID messageId,
+	@JsonProperty("TopicArn") String topicArn,
+	@JsonProperty("Message") String message,
+	@JsonProperty("Timestamp") OffsetDateTime timestamp,
+	@JsonProperty("UnsubscribeURL") String unsubscribeURL,
+	@JsonProperty("MessageAttributes") Map<String, SnsMessageAttributeDto> messageAttributes,
+	@JsonProperty("SignatureVersion") String signatureVersion,
+	@JsonProperty("Signature") String signature,
+	@JsonProperty("SigningCertURL") String signingCertURL
 ) {
+
 }
