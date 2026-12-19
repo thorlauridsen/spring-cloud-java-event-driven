@@ -10,26 +10,22 @@ import lombok.val;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
 
-/**
- * Poller for the outbox table.
- * This class will poll the outbox table for events and process them.
- * The purpose of this is to follow the transactional outbox pattern.
- * When state is updated, the event is saved to the outbox table.
- * The poller will then process the event and publish it to the appropriate topic.
- */
+/// Poller for the outbox table.
+/// This class will poll the outbox table for events and process them.
+/// The purpose of this is to follow the transactional outbox pattern.
+/// When state is updated, the event is saved to the outbox table.
+/// The poller will then process the event and publish it to the appropriate topic.
 @Service
 @Slf4j
 public class OrderOutboxPoller extends BaseOutboxPoller {
 
     private final OrderCreatedProducer orderCreatedProducer;
 
-    /**
-     * Constructor for OrderOutboxPoller.
-     *
-     * @param jsonMapper           FasterXML Jackson {@link JsonMapper} for serialization/deserialization.
-     * @param orderCreatedProducer {@link OrderCreatedProducer} to publish the order created event.
-     * @param outboxEventRepo      {@link IOutboxEventRepo} for interacting with the outbox table.
-     */
+    /// Constructor for OrderOutboxPoller.
+    ///
+    /// @param jsonMapper           FasterXML Jackson [JsonMapper] for serialization/deserialization.
+    /// @param orderCreatedProducer [OrderCreatedProducer] to publish the order created event.
+    /// @param outboxEventRepo      [IOutboxEventRepo] for interacting with the outbox table.
     public OrderOutboxPoller(
             JsonMapper jsonMapper,
             OrderCreatedProducer orderCreatedProducer,
@@ -39,12 +35,10 @@ public class OrderOutboxPoller extends BaseOutboxPoller {
         this.orderCreatedProducer = orderCreatedProducer;
     }
 
-    /**
-     * Process the event from the outbox table.
-     * This will publish the event to the appropriate topic.
-     *
-     * @param event {@link OutboxEvent} to process.
-     */
+    /// Process the event from the outbox table.
+    /// This will publish the event to the appropriate topic.
+    ///
+    /// @param event [OutboxEvent] to process.
     @Override
     public void process(OutboxEvent event) {
         try {

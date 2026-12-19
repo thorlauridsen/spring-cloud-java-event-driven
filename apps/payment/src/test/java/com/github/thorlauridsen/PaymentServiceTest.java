@@ -37,11 +37,9 @@ class PaymentServiceTest {
     @Autowired
     private ProcessedEventJpaRepo processedEventRepo;
 
-    /**
-     * Mocked SnsTemplate for testing.
-     * Spring Cloud AWS SQS and SNS is disabled in the test profile.
-     * So we need to mock this to ensure the producers still get a bean.
-     */
+    /// Mocked SnsTemplate for testing.
+    /// Spring Cloud AWS SQS and SNS is disabled in the test profile.
+    /// So we need to mock this to ensure the producers still get a bean.
     @MockitoBean
     private SnsTemplate snsTemplate;
 
@@ -87,13 +85,11 @@ class PaymentServiceTest {
         assertDoesNotThrow(() -> getAndAssertPayment(event.getOrderId()));
     }
 
-    /**
-     * Get payment by order id and assert that it was found successfully.
-     * This will also assert that the outbox, payment and processed event are present in the database.
-     *
-     * @param orderId UUID of the order related to the payment.
-     * @throws PaymentNotFoundException if the payment is not found.
-     */
+    /// Get payment by order id and assert that it was found successfully.
+    /// This will also assert that the outbox, payment and processed event are present in the database.
+    ///
+    /// @param orderId UUID of the order related to the payment.
+    /// @throws PaymentNotFoundException if the payment is not found.
     private void getAndAssertPayment(UUID orderId) throws PaymentNotFoundException {
         val payment = paymentService.findByOrderId(orderId);
         assertNotNull(payment);

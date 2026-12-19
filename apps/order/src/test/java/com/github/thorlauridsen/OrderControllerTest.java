@@ -33,11 +33,9 @@ class OrderControllerTest extends BaseControllerTest {
     private final OutboxEventJpaRepo outboxEventRepo;
     private final ProcessedEventJpaRepo processedEventRepo;
 
-    /**
-     * Mocked SnsTemplate for testing.
-     * Spring Cloud AWS SQS and SNS is disabled in the test profile.
-     * So we need to mock this to ensure the producers still get a bean.
-     */
+    /// Mocked SnsTemplate for testing.
+    /// Spring Cloud AWS SQS and SNS is disabled in the test profile.
+    /// So we need to mock this to ensure the producers still get a bean.
     @MockitoBean
     private SnsTemplate snsTemplate;
 
@@ -98,14 +96,12 @@ class OrderControllerTest extends BaseControllerTest {
         getRequestAndAssertOrder(created.id(), OrderStatus.CANCELLED);
     }
 
-    /**
-     * Send an HTTP POST request to create an order and assert that it was created successfully.
-     * This will also serialize the request JSON to an {@link OrderDto} and assert its values.
-     * This will assert that the order is present in the database.
-     * It will also assert that the outbox event is present in the database.
-     *
-     * @return {@link Order} created order.
-     */
+    /// Send an HTTP POST request to create an order and assert that it was created successfully.
+    /// This will also serialize the request JSON to an [OrderDto] and assert its values.
+    /// This will assert that the order is present in the database.
+    /// It will also assert that the outbox event is present in the database.
+    ///
+    /// @return [Order] created order.
     private Order postRequestAndAssertOrder() {
         val order = new OrderCreateDto(
                 "Computer",
@@ -130,14 +126,12 @@ class OrderControllerTest extends BaseControllerTest {
         return created.toModel();
     }
 
-    /**
-     * Send an HTTP GET request to retrieve an order and assert that it was retrieved successfully.
-     * This will also serialize the response JSON to an {@link OrderDto} and assert its values.
-     * This will also assert that the processed event is present in the database.
-     *
-     * @param orderId        UUID of the order.
-     * @param expectedStatus {@link OrderStatus} expected status of the order.
-     */
+    /// Send an HTTP GET request to retrieve an order and assert that it was retrieved successfully.
+    /// This will also serialize the response JSON to an [OrderDto] and assert its values.
+    /// This will also assert that the processed event is present in the database.
+    ///
+    /// @param orderId        UUID of the order.
+    /// @param expectedStatus [OrderStatus] expected status of the order.
     private void getRequestAndAssertOrder(UUID orderId, OrderStatus expectedStatus) {
         val response = get(ORDER_BASE_ENDPOINT + "/" + orderId);
         response.expectStatus().isOk();

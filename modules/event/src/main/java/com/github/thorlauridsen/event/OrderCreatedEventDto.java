@@ -7,9 +7,7 @@ import com.github.thorlauridsen.model.event.OrderCreatedEvent;
 import java.util.UUID;
 import lombok.Getter;
 
-/**
- * This event represents when an order has been created.
- */
+/// This event represents when an order has been created.
 @Getter
 public final class OrderCreatedEventDto extends BaseEventDto {
 
@@ -17,14 +15,12 @@ public final class OrderCreatedEventDto extends BaseEventDto {
     private final String product;
     private final double amount;
 
-    /**
-     * Constructor for OrderCreatedEvent.
-     *
-     * @param id      UUID of the event.
-     * @param orderId UUID of the order.
-     * @param product name of the product.
-     * @param amount  amount of the product.
-     */
+    /// Constructor for OrderCreatedEvent.
+    ///
+    /// @param id      UUID of the event.
+    /// @param orderId UUID of the order.
+    /// @param product name of the product.
+    /// @param amount  amount of the product.
     @JsonCreator
     public OrderCreatedEventDto(
             @JsonProperty("id") UUID id,
@@ -38,11 +34,9 @@ public final class OrderCreatedEventDto extends BaseEventDto {
         this.amount = amount;
     }
 
-    /**
-     * Method to convert {@link OrderCreatedEventDto} to {@link OrderCreatedEvent} model.
-     *
-     * @return {@link OrderCreatedEvent}.
-     */
+    /// Method to convert [OrderCreatedEventDto] to [OrderCreatedEvent] model.
+    ///
+    /// @return [OrderCreatedEvent].
     public OrderCreatedEvent toModel() {
         return new OrderCreatedEvent(
                 this.getId(),

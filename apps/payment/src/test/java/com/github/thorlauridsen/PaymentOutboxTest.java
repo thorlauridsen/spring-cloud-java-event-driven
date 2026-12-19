@@ -40,11 +40,9 @@ class PaymentOutboxTest {
     @Autowired
     private OutboxEventJpaRepo outboxEventRepo;
 
-    /**
-     * Mocked SnsTemplate for testing.
-     * Spring Cloud AWS SQS and SNS is disabled in the test profile.
-     * So we need to mock this to ensure the producers still get a bean.
-     */
+    /// Mocked SnsTemplate for testing.
+    /// Spring Cloud AWS SQS and SNS is disabled in the test profile.
+    /// So we need to mock this to ensure the producers still get a bean.
     @MockitoBean
     private SnsTemplate snsTemplate;
 
@@ -80,13 +78,11 @@ class PaymentOutboxTest {
         assertEquals(0, outboxEventRepo.count());
     }
 
-    /**
-     * Prepare a payment with the given status.
-     * Assert that the event is saved to the outbox.
-     *
-     * @param status            The {@link PaymentStatus} of the payment.
-     * @param expectedEventType The expected {@link EventType} of the event.
-     */
+    /// Prepare a payment with the given status.
+    /// Assert that the event is saved to the outbox.
+    ///
+    /// @param status            The [PaymentStatus] of the payment.
+    /// @param expectedEventType The expected [EventType] of the event.
     private void preparePaymentAndAssert(
             PaymentStatus status,
             EventType expectedEventType
@@ -115,15 +111,13 @@ class PaymentOutboxTest {
         assertEquals(0, outboxEventRepo.findAllByProcessedFalse().size());
     }
 
-    /**
-     * Process an event in the outbox poller.
-     * If the event type is invalid, the event should not be saved to the outbox.
-     * If the event type is valid but the payload is invalid, the event should not be saved to the outbox.
-     * If the event type and payload are valid, the event should be saved to the outbox.
-     *
-     * @param eventType The {@link EventType} of the event.
-     * @param payload   The JSON payload of the event.
-     */
+    /// Process an event in the outbox poller.
+    /// If the event type is invalid, the event should not be saved to the outbox.
+    /// If the event type is valid but the payload is invalid, the event should not be saved to the outbox.
+    /// If the event type and payload are valid, the event should be saved to the outbox.
+    ///
+    /// @param eventType The [EventType] of the event.
+    /// @param payload   The JSON payload of the event.
     private void processEvent(
             EventType eventType,
             String payload
@@ -138,11 +132,9 @@ class PaymentOutboxTest {
         paymentOutboxPoller.process(entity);
     }
 
-    /**
-     * Get a JSON string of an {@link PaymentCompletedEventDto}.
-     *
-     * @return JSON string of an {@link PaymentCompletedEventDto}.
-     */
+    /// Get a JSON string of an [PaymentCompletedEventDto].
+    ///
+    /// @return JSON string of an [PaymentCompletedEventDto].
     private String getPaymentCompletedEventJson() {
         val event = new PaymentCompletedEventDto(
                 UUID.randomUUID(),

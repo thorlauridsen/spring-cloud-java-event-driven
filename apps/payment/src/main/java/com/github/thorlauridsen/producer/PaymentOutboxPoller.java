@@ -9,13 +9,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
 
-/**
- * Poller for the outbox table.
- * This class will poll the outbox table for events and process them.
- * The purpose of this is to follow the transactional outbox pattern.
- * When state is updated, the event is saved to the outbox table.
- * The poller will then process the event and publish it to the appropriate topic.
- */
+/// Poller for the outbox table.
+/// This class will poll the outbox table for events and process them.
+/// The purpose of this is to follow the transactional outbox pattern.
+/// When state is updated, the event is saved to the outbox table.
+/// The poller will then process the event and publish it to the appropriate topic.
 @Service
 @Slf4j
 public class PaymentOutboxPoller extends BaseOutboxPoller {
@@ -23,14 +21,12 @@ public class PaymentOutboxPoller extends BaseOutboxPoller {
     private final PaymentCompletedProducer paymentCompletedProducer;
     private final PaymentFailedProducer paymentFailedProducer;
 
-    /**
-     * Constructor for PaymentOutboxPoller.
-     *
-     * @param jsonMapper               FasterXML Jackson {@link JsonMapper} for serialization/deserialization.
-     * @param outboxEventRepo          {@link IOutboxEventRepo} for interacting with the outbox table.
-     * @param paymentCompletedProducer {@link PaymentCompletedProducer} for publishing payment completed events.
-     * @param paymentFailedProducer    {@link PaymentFailedProducer} for publishing payment failed events.
-     */
+    /// Constructor for PaymentOutboxPoller.
+    ///
+    /// @param jsonMapper               FasterXML Jackson [JsonMapper] for serialization/deserialization.
+    /// @param outboxEventRepo          [IOutboxEventRepo] for interacting with the outbox table.
+    /// @param paymentCompletedProducer [PaymentCompletedProducer] for publishing payment completed events.
+    /// @param paymentFailedProducer    [PaymentFailedProducer] for publishing payment failed events.
     public PaymentOutboxPoller(
             JsonMapper jsonMapper,
             IOutboxEventRepo outboxEventRepo,
@@ -42,12 +38,10 @@ public class PaymentOutboxPoller extends BaseOutboxPoller {
         this.paymentFailedProducer = paymentFailedProducer;
     }
 
-    /**
-     * Process the event from the outbox table.
-     * This will publish the event to the appropriate topic.
-     *
-     * @param event {@link OutboxEvent} to process.
-     */
+    /// Process the event from the outbox table.
+    /// This will publish the event to the appropriate topic.
+    ///
+    /// @param event [OutboxEvent] to process.
     @Override
     public void process(OutboxEvent event) {
         try {

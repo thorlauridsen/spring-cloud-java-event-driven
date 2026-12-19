@@ -20,21 +20,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import static com.github.thorlauridsen.controller.BaseEndpoint.ORDER_BASE_ENDPOINT;
 
-/**
- * Order controller interface.
- * This interface defines the endpoints for the order controller.
- * It also defines the operations which will be used in the OpenAPI documentation.
- * The purpose with this interface is to separate the controller definition from the implementation.
- */
+/// Order controller interface.
+/// This interface defines the endpoints for the order controller.
+/// It also defines the operations which will be used in the OpenAPI documentation.
+/// The purpose with this interface is to separate the controller definition from the implementation.
 @Tag(name = "Order Controller", description = "API for managing orders")
 @RequestMapping(ORDER_BASE_ENDPOINT)
 public interface IOrderController {
 
-    /**
-     * Create an order.
-     *
-     * @return {@link ResponseEntity} with {@link OrderDto}.
-     */
+    /// Create an order.
+    ///
+    /// @return [ResponseEntity] with [OrderDto].
     @PostMapping("/create")
     @Operation(
             summary = "Save an order",
@@ -46,13 +42,11 @@ public interface IOrderController {
     )
     ResponseEntity<OrderDto> create(@RequestBody OrderCreateDto dto);
 
-    /**
-     * Get order given an id.
-     *
-     * @param id UUID of the order to retrieve.
-     * @return {@link ResponseEntity} with {@link OrderDto}.
-     * @throws OrderNotFoundException if the order is not found.
-     */
+    /// Get order given an id.
+    ///
+    /// @param id UUID of the order to retrieve.
+    /// @return [ResponseEntity] with [OrderDto].
+    /// @throws OrderNotFoundException if the order is not found.
     @GetMapping("/{id}")
     @Operation(
             summary = "Retrieve an order given an id",

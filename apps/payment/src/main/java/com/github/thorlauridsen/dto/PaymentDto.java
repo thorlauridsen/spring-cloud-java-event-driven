@@ -8,15 +8,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-/**
- * Data transfer object for a payment.
- *
- * @param id      UUID of the payment.
- * @param orderId UUID of the related order.
- * @param time    time payment was created in database.
- * @param status  current payment status.
- * @param amount  amount to be paid (or that has been paid if complete)
- */
+/// Data transfer object for a payment.
+///
+/// @param id      UUID of the payment.
+/// @param orderId UUID of the related order.
+/// @param time    time payment was created in database.
+/// @param status  current payment status.
+/// @param amount  amount to be paid (or that has been paid if complete)
 @Schema(
         description = "Data transfer object for a payment",
         example = """
@@ -37,12 +35,10 @@ public record PaymentDto(
         @JsonProperty("amount") double amount
 ) {
 
-    /**
-     * Static method to convert an {@link Payment} model to an {@link PaymentDto}.
-     *
-     * @param payment {@link Payment} to convert.
-     * @return {@link PaymentDto}.
-     */
+    /// Static method to convert an [Payment] model to an [PaymentDto].
+    ///
+    /// @param payment [Payment] to convert.
+    /// @return [PaymentDto].
     public static PaymentDto fromModel(Payment payment) {
         return new PaymentDto(
                 payment.id(),

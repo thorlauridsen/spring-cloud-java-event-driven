@@ -10,29 +10,25 @@ import lombok.RequiredArgsConstructor;
 import lombok.val;
 import org.springframework.stereotype.Repository;
 
-/**
- * Order event repository class.
- * <p>
- * This class implements the {@link IOrderRepo} interface.
- * It is responsible for interacting with the order table in the database.
- * A service class can use this to easily interact with the database
- * without needing to know about the database entity {@link OrderEntity}.
- * <p>
- * It is annotated with {@link Repository} to allow Spring to
- * automatically detect it as a bean and inject it where needed.
- */
+/// Order event repository class.
+///
+/// This class implements the [IOrderRepo] interface.
+/// It is responsible for interacting with the order table in the database.
+/// A service class can use this to easily interact with the database
+/// without needing to know about the database entity [OrderEntity].
+///
+/// It is annotated with [Repository] to allow Spring to
+/// automatically detect it as a bean and inject it where needed.
 @Repository
 @RequiredArgsConstructor
 public class OrderRepo implements IOrderRepo {
 
     private final OrderJpaRepo jpaRepo;
 
-    /**
-     * Create a new order with OrderStatus.CREATED.
-     *
-     * @param order {@link OrderCreate} for creating a new order.
-     * @return {@link Order}.
-     */
+    /// Create a new order with OrderStatus.CREATED.
+    ///
+    /// @param order [OrderCreate] for creating a new order.
+    /// @return [Order].
     @Override
     public Order create(OrderCreate order) {
         val entity = new OrderEntity(
@@ -44,12 +40,10 @@ public class OrderRepo implements IOrderRepo {
         return saved.toModel();
     }
 
-    /**
-     * Update an existing order.
-     *
-     * @param order {@link Order} to update.
-     * @return {@link Order}.
-     */
+    /// Update an existing order.
+    ///
+    /// @param order [Order] to update.
+    /// @return [Order].
     @Override
     public Order update(Order order) {
         val entity = OrderEntity.fromModel(order);
@@ -57,12 +51,10 @@ public class OrderRepo implements IOrderRepo {
         return saved.toModel();
     }
 
-    /**
-     * Find an order by id.
-     *
-     * @param id UUID of the order.
-     * @return {@link Optional} of {@link Order}.
-     */
+    /// Find an order by id.
+    ///
+    /// @param id UUID of the order.
+    /// @return [Optional] of [Order].
     @Override
     public Optional<Order> findById(UUID id) {
         val found = jpaRepo.findById(id);

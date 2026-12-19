@@ -4,9 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-/**
- * Main entry point for the payment service.
- */
+/// Main entry point for the payment service.
 @EnableScheduling
 @SpringBootApplication
 public class PaymentApplication {

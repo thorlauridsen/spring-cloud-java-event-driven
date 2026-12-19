@@ -8,15 +8,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-/**
- * Data transfer object for an order.
- *
- * @param id      UUID of the order.
- * @param time    time order was created in database.
- * @param status  current order status.
- * @param product description of product.
- * @param amount  amount to be paid.
- */
+/// Data transfer object for an order.
+///
+/// @param id      UUID of the order.
+/// @param time    time order was created in database.
+/// @param status  current order status.
+/// @param product description of product.
+/// @param amount  amount to be paid.
 @Schema(
         description = "Data transfer object for an order",
         example = """
@@ -37,11 +35,9 @@ public record OrderDto(
         @JsonProperty("amount") double amount
 ) {
 
-    /**
-     * Convert this {@link OrderDto} to an {@link Order} model.
-     *
-     * @return {@link Order} model.
-     */
+    /// Convert this [OrderDto] to an [Order] model.
+    ///
+    /// @return [Order] model.
     public Order toModel() {
         return new Order(
                 id,
@@ -52,12 +48,10 @@ public record OrderDto(
         );
     }
 
-    /**
-     * Static method to convert an {@link Order} model to an {@link OrderDto}.
-     *
-     * @param order {@link Order} to convert.
-     * @return {@link OrderDto}.
-     */
+    /// Static method to convert an [Order] model to an [OrderDto].
+    ///
+    /// @param order [Order] to convert.
+    /// @return [OrderDto].
     public static OrderDto fromModel(Order order) {
         return new OrderDto(
                 order.id(),

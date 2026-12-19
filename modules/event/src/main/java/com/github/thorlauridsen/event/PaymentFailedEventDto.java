@@ -7,22 +7,18 @@ import com.github.thorlauridsen.model.event.PaymentFailedEvent;
 import java.util.UUID;
 import lombok.Getter;
 
-/**
- * This event represents when a payment has failed.
- */
+/// This event represents when a payment has failed.
 @Getter
 public final class PaymentFailedEventDto extends BaseEventDto {
 
     private final UUID paymentId;
     private final UUID orderId;
 
-    /**
-     * Constructor for PaymentFailedEvent.
-     *
-     * @param id        UUID of the event.
-     * @param paymentId UUID of the payment.
-     * @param orderId   UUID of the order.
-     */
+    /// Constructor for PaymentFailedEvent.
+    ///
+    /// @param id        UUID of the event.
+    /// @param paymentId UUID of the payment.
+    /// @param orderId   UUID of the order.
     @JsonCreator
     public PaymentFailedEventDto(
             @JsonProperty("id") UUID id,
@@ -34,11 +30,9 @@ public final class PaymentFailedEventDto extends BaseEventDto {
         this.orderId = orderId;
     }
 
-    /**
-     * Method to convert {@link PaymentFailedEventDto} to {@link PaymentFailedEvent} model.
-     *
-     * @return {@link PaymentFailedEvent}.
-     */
+    /// Method to convert [PaymentFailedEventDto] to [PaymentFailedEvent] model.
+    ///
+    /// @return [PaymentFailedEvent].
     public PaymentFailedEvent toModel() {
         return new PaymentFailedEvent(
                 this.getId(),

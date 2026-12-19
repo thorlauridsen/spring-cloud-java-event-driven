@@ -17,24 +17,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import static com.github.thorlauridsen.controller.BaseEndpoint.PAYMENT_BASE_ENDPOINT;
 
-/**
- * Payment controller interface.
- * This interface defines the endpoints for the payment controller.
- * It also defines the operations which will be used in the OpenAPI documentation.
- * The purpose with this interface is to separate the controller definition from the implementation.
- */
+/// Payment controller interface.
+/// This interface defines the endpoints for the payment controller.
+/// It also defines the operations which will be used in the OpenAPI documentation.
+/// The purpose with this interface is to separate the controller definition from the implementation.
 @Tag(name = "Payment Controller", description = "API for managing payments")
 @RequestMapping(PAYMENT_BASE_ENDPOINT)
 public interface IPaymentController {
 
-    /**
-     * Get payment by id.
-     * This method returns a payment given an order id.
-     *
-     * @param orderId UUID of the order related to the payment.
-     * @return {@link ResponseEntity} with {@link PaymentDto}.
-     * @throws PaymentNotFoundException if the payment is not found.
-     */
+    /// Get payment by id.
+    /// This method returns a payment given an order id.
+    ///
+    /// @param orderId UUID of the order related to the payment.
+    /// @return [ResponseEntity] with [PaymentDto].
+    /// @throws PaymentNotFoundException if the payment is not found.
     @GetMapping("/{orderId}")
     @Operation(
             summary = "Retrieve a payment",

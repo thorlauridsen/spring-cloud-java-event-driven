@@ -28,11 +28,9 @@ class PaymentControllerTest extends BaseControllerTest {
     private final PaymentService paymentService;
     private final ProcessedEventJpaRepo processedEventRepo;
 
-    /**
-     * Mocked SnsTemplate for testing.
-     * Spring Cloud AWS SQS and SNS is disabled in the test profile.
-     * So we need to mock this to ensure the producers still get a bean.
-     */
+    /// Mocked SnsTemplate for testing.
+    /// Spring Cloud AWS SQS and SNS is disabled in the test profile.
+    /// So we need to mock this to ensure the producers still get a bean.
     @MockitoBean
     private SnsTemplate snsTemplate;
 

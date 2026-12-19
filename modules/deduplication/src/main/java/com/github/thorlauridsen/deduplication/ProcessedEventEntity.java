@@ -9,12 +9,10 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 import lombok.NoArgsConstructor;
 
-/**
- * Class representing a processed event.
- * This database entity will be saved in the "processed_event" table.
- * The purpose of this entity is to keep track of events that have already been processed.
- * This is useful for idempotency and to avoid processing the same event multiple times.
- */
+/// Class representing a processed event.
+/// This database entity will be saved in the "processed_event" table.
+/// The purpose of this entity is to keep track of events that have already been processed.
+/// This is useful for idempotency and to avoid processing the same event multiple times.
 @Entity
 @Table(name = "processed_event")
 @NoArgsConstructor
@@ -26,12 +24,10 @@ public class ProcessedEventEntity {
     @Column(nullable = false)
     private OffsetDateTime processedAt;
 
-    /**
-     * Constructor for ProcessedEventEntity.
-     *
-     * @param eventId     UUID of the processed event.
-     * @param processedAt time the event was processed.
-     */
+    /// Constructor for ProcessedEventEntity.
+    ///
+    /// @param eventId     UUID of the processed event.
+    /// @param processedAt time the event was processed.
     private ProcessedEventEntity(
             UUID eventId,
             OffsetDateTime processedAt
@@ -40,21 +36,17 @@ public class ProcessedEventEntity {
         this.processedAt = processedAt;
     }
 
-    /**
-     * Method to convert {@link ProcessedEventEntity} to {@link ProcessedEvent} model.
-     *
-     * @return {@link ProcessedEvent}.
-     */
+    /// Method to convert [ProcessedEventEntity] to [ProcessedEvent] model.
+    ///
+    /// @return [ProcessedEvent].
     public ProcessedEvent toModel() {
         return new ProcessedEvent(eventId, processedAt);
     }
 
-    /**
-     * Method to convert {@link ProcessedEvent} model to {@link ProcessedEventEntity}.
-     *
-     * @param processedEvent {@link ProcessedEvent} model.
-     * @return {@link ProcessedEventEntity}.
-     */
+    /// Method to convert [ProcessedEvent] model to [ProcessedEventEntity].
+    ///
+    /// @param processedEvent [ProcessedEvent] model.
+    /// @return [ProcessedEventEntity].
     public static ProcessedEventEntity fromModel(ProcessedEvent processedEvent) {
         return new ProcessedEventEntity(
                 processedEvent.eventId(),

@@ -4,12 +4,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.github.thorlauridsen.model.OrderCreate;
 import io.swagger.v3.oas.annotations.media.Schema;
 
-/**
- * Data transfer object for creating a new order.
- *
- * @param product description of product.
- * @param amount  amount to be paid.
- */
+/// Data transfer object for creating a new order.
+///
+/// @param product description of product.
+/// @param amount  amount to be paid.
 @Schema(
         description = "Data transfer object for creating a new order",
         example = """
@@ -24,11 +22,9 @@ public record OrderCreateDto(
         @JsonProperty("amount") double amount
 ) {
 
-    /**
-     * Method to convert {@link OrderCreateDto} to {@link OrderCreate} model.
-     *
-     * @return {@link OrderCreate}.
-     */
+    /// Method to convert [OrderCreateDto] to [OrderCreate] model.
+    ///
+    /// @return [OrderCreate].
     public OrderCreate toModel() {
         return new OrderCreate(
                 product,

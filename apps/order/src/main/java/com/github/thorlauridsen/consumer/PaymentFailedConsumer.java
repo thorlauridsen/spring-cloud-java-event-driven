@@ -7,22 +7,18 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
-/**
- * Consumer for the {@link PaymentFailedEventDto}.
- * This class will consume the specific event and process it in the {@link OrderService}.
- */
+/// Consumer for the [PaymentFailedEventDto].
+/// This class will consume the specific event and process it in the [OrderService].
 @Component
 @Slf4j
 public class PaymentFailedConsumer extends BaseEventConsumer<PaymentFailedEventDto> {
 
     private final OrderService orderService;
 
-    /**
-     * Constructor for PaymentFailedConsumer.
-     *
-     * @param jsonMapper   FasterXML Jackson {@link JsonMapper} for serialization/deserialization.
-     * @param orderService {@link OrderService} to process consumed events.
-     */
+    /// Constructor for PaymentFailedConsumer.
+    ///
+    /// @param jsonMapper   FasterXML Jackson [JsonMapper] for serialization/deserialization.
+    /// @param orderService [OrderService] to process consumed events.
     public PaymentFailedConsumer(
             JsonMapper jsonMapper,
             OrderService orderService
@@ -31,12 +27,10 @@ public class PaymentFailedConsumer extends BaseEventConsumer<PaymentFailedEventD
         this.orderService = orderService;
     }
 
-    /**
-     * Process the event in the {@link OrderService}.
-     * The event is converted to a model and processed in the {@link OrderService}.
-     *
-     * @param event {@link PaymentFailedEventDto} to process.
-     */
+    /// Process the event in the [OrderService].
+    /// The event is converted to a model and processed in the [OrderService].
+    ///
+    /// @param event [PaymentFailedEventDto] to process.
     @Override
     protected void processEvent(PaymentFailedEventDto event) {
         try {
@@ -46,24 +40,20 @@ public class PaymentFailedConsumer extends BaseEventConsumer<PaymentFailedEventD
         }
     }
 
-    /**
-     * Listen for messages on the SQS queue.
-     * The queue ARN is defined in application.yml.
-     *
-     * @param json The JSON message from the SQS queue as a String.
-     */
+    /// Listen for messages on the SQS queue.
+    /// The queue ARN is defined in application.yml.
+    ///
+    /// @param json The JSON message from the SQS queue as a String.
     @Override
     @SqsListener("${app.queues.payment-failed}")
     public void listen(String json) {
         super.listen(json);
     }
 
-    /**
-     * Get the class of the event that this consumer consumes.
-     * This is used for FasterXML Jackson deserialization.
-     *
-     * @return {@link PaymentFailedEventDto}.
-     */
+    /// Get the class of the event that this consumer consumes.
+    /// This is used for FasterXML Jackson deserialization.
+    ///
+    /// @return [PaymentFailedEventDto].
     @Override
     protected Class<PaymentFailedEventDto> getEventClass() {
         return PaymentFailedEventDto.class;

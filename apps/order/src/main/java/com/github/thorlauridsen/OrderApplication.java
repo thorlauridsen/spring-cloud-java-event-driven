@@ -4,9 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-/**
- * Main entry point for the order service.
- */
+/// Main entry point for the order service.
 @EnableScheduling
 @SpringBootApplication
 public class OrderApplication {

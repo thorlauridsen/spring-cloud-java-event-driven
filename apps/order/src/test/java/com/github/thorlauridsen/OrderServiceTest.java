@@ -42,11 +42,9 @@ class OrderServiceTest {
     @Autowired
     private ProcessedEventJpaRepo processedEventRepo;
 
-    /**
-     * Mocked SnsTemplate for testing.
-     * Spring Cloud AWS SQS and SNS is disabled in the test profile.
-     * So we need to mock this to ensure the producers still get a bean.
-     */
+    /// Mocked SnsTemplate for testing.
+    /// Spring Cloud AWS SQS and SNS is disabled in the test profile.
+    /// So we need to mock this to ensure the producers still get a bean.
     @MockitoBean
     private SnsTemplate snsTemplate;
 
@@ -146,13 +144,11 @@ class OrderServiceTest {
         });
     }
 
-    /**
-     * Create an order and assert that it was created successfully.
-     * This will assert that the order is present in the database.
-     * It will also assert that the outbox event is present in the database.
-     *
-     * @return {@link Order} created order.
-     */
+    /// Create an order and assert that it was created successfully.
+    /// This will assert that the order is present in the database.
+    /// It will also assert that the outbox event is present in the database.
+    ///
+    /// @return [Order] created order.
     private Order createAndAssertOrder() {
         val order = new OrderCreate(
                 "Computer",
@@ -173,15 +169,13 @@ class OrderServiceTest {
         return created;
     }
 
-    /**
-     * Get order by id and assert that it was found successfully.
-     * This will also assert that the status of the order is as expected.
-     * This will also assert that the processed event is present in the database.
-     *
-     * @param orderId        UUID of the order.
-     * @param expectedStatus {@link OrderStatus} expected status of the order.
-     * @throws OrderNotFoundException if the order is not found.
-     */
+    /// Get order by id and assert that it was found successfully.
+    /// This will also assert that the status of the order is as expected.
+    /// This will also assert that the processed event is present in the database.
+    ///
+    /// @param orderId        UUID of the order.
+    /// @param expectedStatus [OrderStatus] expected status of the order.
+    /// @throws OrderNotFoundException if the order is not found.
     private void getAndAssertOrder(UUID orderId, OrderStatus expectedStatus) throws OrderNotFoundException {
         val order = orderService.findById(orderId);
         assertNotNull(order);

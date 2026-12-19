@@ -15,16 +15,14 @@ import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
-/**
- * Order service class.
- * <p>
- * It is annotated with {@link Service} to allow Spring to automatically inject it where needed.
- * This class uses the {@link IOrderRepo} to interact with the repository.
- * <p>
- * The service class knows nothing about data transfer objects or database entities.
- * It only knows about the model classes and here you can implement business logic.
- * The idea here is to keep the various layers separated.
- */
+/// Order service class.
+///
+/// It is annotated with [Service] to allow Spring to automatically inject it where needed.
+/// This class uses the [IOrderRepo] to interact with the repository.
+///
+/// The service class knows nothing about data transfer objects or database entities.
+/// It only knows about the model classes and here you can implement business logic.
+/// The idea here is to keep the various layers separated.
 @RequiredArgsConstructor
 @Service
 @Slf4j
@@ -34,18 +32,16 @@ public class OrderService {
     private final OrderOutboxService outboxService;
     private final IOrderRepo orderRepo;
 
-    /**
-     * Process a payment completed event.
-     * If payment is completed, the order status will be set to COMPLETED.
-     * <p>
-     * This method will also check if the event has already been processed by checking the deduplication service.
-     * If the event has already been processed, it will log a warning and return.
-     * If the event has not been processed, it will continue and record the event as processed.
-     * This might be redundant as this method is already idempotent but this is just for showcasing.
-     *
-     * @param event {@link PaymentCompletedEvent}.
-     * @throws OrderNotFoundException if the order is not found.
-     */
+    /// Process a payment completed event.
+    /// If payment is completed, the order status will be set to COMPLETED.
+    ///
+    /// This method will also check if the event has already been processed by checking the deduplication service.
+    /// If the event has already been processed, it will log a warning and return.
+    /// If the event has not been processed, it will continue and record the event as processed.
+    /// This might be redundant as this method is already idempotent but this is just for showcasing.
+    ///
+    /// @param event [PaymentCompletedEvent].
+    /// @throws OrderNotFoundException if the order is not found.
     public void processPaymentCompleted(PaymentCompletedEvent event) throws OrderNotFoundException {
         if (deduplicationService.isDuplicate(event.getId())) {
             log.warn("Event already processed with id: {}", event.getId());
@@ -55,18 +51,16 @@ public class OrderService {
         deduplicationService.recordEvent(event.getId());
     }
 
-    /**
-     * Process a payment failed event.
-     * If payment is failed, the order status will be set to CANCELLED.
-     * <p>
-     * This method will also check if the event has already been processed by checking the deduplication service.
-     * If the event has already been processed, it will log a warning and return.
-     * If the event has not been processed, it will continue and record the event as processed.
-     * This might be redundant as this method is already idempotent but this is just for showcasing.
-     *
-     * @param event {@link PaymentFailedEvent}.
-     * @throws OrderNotFoundException if the order is not found.
-     */
+    /// Process a payment failed event.
+    /// If payment is failed, the order status will be set to CANCELLED.
+    ///
+    /// This method will also check if the event has already been processed by checking the deduplication service.
+    /// If the event has already been processed, it will log a warning and return.
+    /// If the event has not been processed, it will continue and record the event as processed.
+    /// This might be redundant as this method is already idempotent but this is just for showcasing.
+    ///
+    /// @param event [PaymentFailedEvent].
+    /// @throws OrderNotFoundException if the order is not found.
     public void processPaymentFailed(PaymentFailedEvent event) throws OrderNotFoundException {
         if (deduplicationService.isDuplicate(event.getId())) {
             log.warn("Event already processed with id: {}", event.getId());
@@ -76,12 +70,10 @@ public class OrderService {
         deduplicationService.recordEvent(event.getId());
     }
 
-    /**
-     * Create a new order.
-     *
-     * @param order {@link OrderCreate} for creating a new order.
-     * @return {@link Order}.
-     */
+    /// Create a new order.
+    ///
+    /// @param order [OrderCreate] for creating a new order.
+    /// @return [Order].
     public Order create(OrderCreate order) {
         log.info("Creating order: {}", order);
 
@@ -92,13 +84,11 @@ public class OrderService {
         return saved;
     }
 
-    /**
-     * Find an order by id.
-     *
-     * @param id UUID of the order.
-     * @return {@link Order}.
-     * @throws OrderNotFoundException if the order is not found.
-     */
+    /// Find an order by id.
+    ///
+    /// @param id UUID of the order.
+    /// @return [Order].
+    /// @throws OrderNotFoundException if the order is not found.
     public Order findById(UUID id) throws OrderNotFoundException {
         log.info("Finding order with id: {}", id);
 
@@ -110,13 +100,11 @@ public class OrderService {
         return order.get();
     }
 
-    /**
-     * Update an existing order.
-     *
-     * @param id     UUID of the order.
-     * @param status {@link OrderStatus} to update the order with.
-     * @throws OrderNotFoundException if the order is not found.
-     */
+    /// Update an existing order.
+    ///
+    /// @param id     UUID of the order.
+    /// @param status [OrderStatus] to update the order with.
+    /// @throws OrderNotFoundException if the order is not found.
     private void updateOrder(
             UUID id,
             OrderStatus status

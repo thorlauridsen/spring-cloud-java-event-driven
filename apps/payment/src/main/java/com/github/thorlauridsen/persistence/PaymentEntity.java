@@ -11,9 +11,7 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 import lombok.NoArgsConstructor;
 
-/**
- * Class representing the database entity for payments to be saved in the "payment" table.
- */
+/// Class representing the database entity for payments to be saved in the "payment" table.
 @Entity
 @Table(name = "payment")
 @NoArgsConstructor
@@ -35,11 +33,9 @@ public class PaymentEntity {
     @Column(nullable = false)
     private double amount;
 
-    /**
-     * Constructor for creating a new instance of PaymentEntity.
-     * This contains only the necessary fields for creating
-     * a new instance to be saved in the database.
-     */
+    /// Constructor for creating a new instance of PaymentEntity.
+    /// This contains only the necessary fields for creating
+    /// a new instance to be saved in the database.
     public PaymentEntity(
             UUID orderId,
             PaymentStatus status,
@@ -51,11 +47,9 @@ public class PaymentEntity {
         this.amount = amount;
     }
 
-    /**
-     * Method to convert {@link PaymentEntity} to {@link Payment} model.
-     *
-     * @return {@link Payment}.
-     */
+    /// Method to convert [PaymentEntity] to [Payment] model.
+    ///
+    /// @return [Payment].
     public Payment toModel() {
         return new Payment(
                 id,
